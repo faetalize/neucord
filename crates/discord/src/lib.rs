@@ -16,6 +16,7 @@ pub mod builtins;
 pub mod cdn;
 pub mod channel_icon;
 pub mod channel_list;
+pub mod command_line;
 pub mod commands;
 pub mod component;
 pub mod cooldowns;
