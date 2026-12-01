@@ -51,7 +51,7 @@ impl Mfa {
         self.methods().first().copied()
     }
 
-    /// In the order the client's login store lists them (`ea` in 46653),
+    /// In the order the client's login store lists them (`es` in 46653),
     /// after the security keys it puts first.
     pub fn methods(&self) -> Vec<MfaMethod> {
         [(self.totp, MfaMethod::Totp), (self.backup, MfaMethod::Backup), (self.sms, MfaMethod::Sms)]

@@ -483,7 +483,7 @@ impl Location {
     }
 }
 
-/// The reactions on the bar over a message, three (`nA` in 812266): the ones
+/// The reactions on the bar over a message, three (`nu` in 730276): the ones
 /// used most, then `defaults` for what is missing.
 pub fn hover_bar<T: Clone + PartialEq>(frequent: &[T], defaults: &[T]) -> Vec<T> {
     let mut all: Vec<T> = Vec::new();

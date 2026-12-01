@@ -769,7 +769,7 @@ impl State {
     }
 
     /// Whose member list the open channel has, as the client chooses
-    /// (`renderSidebar`, 903137): a server's text, announcement, forum and
+    /// (`renderSidebar`, 154002): a server's text, announcement, forum and
     /// media channels, and an announcement thread's parent, which show the
     /// server's members; and a group DM. Other threads show those in them.
     pub(super) fn member_target(&self) -> Option<Target> {

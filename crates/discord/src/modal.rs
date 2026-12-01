@@ -68,7 +68,9 @@ pub struct ModalApp {
 
 /// One component the client keeps, at its index path: `"i"` at the top,
 /// `"i,j"` in a row, `"i,0"` for a label's child, counted before dropped
-/// ones are left out (`b` in 257249). Field states are kept by it.
+/// ones are left out. Field states are kept by it, where the client keys
+/// them by the `id` Discord gives each component (257249): within one form
+/// either picks out one field.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Node {
     pub path: String,
@@ -176,13 +178,13 @@ pub struct FileUpload {
     pub file_types: Vec<String>,
 }
 
-/// A file field at its limit (`eV` in 736157).
+/// A file field at its limit (`eV` in 713235).
 pub const FILES_FULL: &str = "File upload limit reached";
 pub const FILES_FULL_HINT: &str = "Remove some files to upload new ones.";
 /// A file's remove button (`N86XcP`).
 pub const REMOVE_FILE: &str = "Remove";
 
-/// Why files weren't added to a file field (`T` in 736157's `eK`), in the
+/// Why files weren't added to a file field (`T` in 713235's `eY`), in the
 /// order it asks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum FileRefusal {
@@ -235,7 +237,7 @@ impl FileUpload {
         (what, "browse")
     }
 
-    /// The hint under it (`y` in 257249), with `max_size` the file limit.
+    /// The hint under it (`b` in 257249), with `max_size` the file limit.
     /// Without a `max_values` the client formats an undefined there; this
     /// writes the API's default, 1.
     pub fn hint(&self, max_size: u64) -> String {
@@ -618,7 +620,7 @@ impl Draft {
     }
 }
 
-/// A field's first state (736157's `nd`, `na`, `er`, `ne`, `ev`, `eC`): a
+/// A field's first state (713235's `nd`, `na`, `er`, `ne`, `ev`, `ej`): a
 /// text input's `value`; the `default` options, if any; the defaults that
 /// resolve, if any; a radio group's first `default`; a checkbox's
 /// `default`, if given.

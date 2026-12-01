@@ -8,7 +8,7 @@
 //!   Access" wherever it is named (`isObfuscated` in 95701, `m1` in 47167).
 //!   Nothing else of it is special: whether it shows follows the permissions
 //!   it comes with, a link to it goes nowhere (232492), and search does not
-//!   offer to look in it (586944). When Discord gives the account access
+//!   offer to look in it (804227). When Discord gives the account access
 //!   it sends the channel again, whole.
 
 /// Channel flag `OBFUSCATED` (`ChannelFlags`, 746080).

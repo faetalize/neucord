@@ -48,7 +48,7 @@ pub(super) fn avatar_widget(user: &User, size: i32, images: Option<&Images>, row
 
 /// [`avatar_widget`] for where the client asks the CDN for a still, and the
 /// avatar never moves: a voice participant in the channel list
-/// (`getAvatarURL` without `canAnimate`, in 293277, anchor `VoiceUser`).
+/// (`getAvatarURL` without `canAnimate`, in 481947, anchor `VoiceUser`).
 pub(super) fn avatar_still(user: &User, size: i32, images: Option<&Images>) -> gtk::Widget {
     let ask = asked(size, images);
     let picture = user.avatar.as_deref().map(|hash| (discord::cdn::avatar_url(user.id.0, hash, ask), hash));

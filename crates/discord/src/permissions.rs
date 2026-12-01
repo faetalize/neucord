@@ -448,7 +448,7 @@ pub fn hidden_from_everyone(guild: &Guild, channel: &Channel) -> bool {
 /// servers, and in one where we can see it with Send Messages. The client
 /// asks only for the latter, but never opens a channel we can't see. Never
 /// a forum or media channel: Send Messages there starts posts, which are
-/// threads, and the client shows them no message box (903137).
+/// threads, and the client shows them no message box (154002).
 pub fn can_send(guild: Option<&Guild>, channel: &Channel, me: &Account, now: i64) -> bool {
     match guild {
         None => !channel.is_system_dm(),
@@ -633,7 +633,7 @@ pub fn can_pin(guild: Option<&Guild>, channel: &Channel, message: &Message, me: 
 }
 
 /// What the client offers of reactions in a channel (`A` in 707985, with
-/// what `cK` in 190854 feeds it).
+/// what `cb` in 197832 feeds it).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Reacting {
     /// Add one with an emoji nobody has used on the message: the add button,

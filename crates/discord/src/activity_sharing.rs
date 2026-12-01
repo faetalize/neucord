@@ -182,7 +182,7 @@ pub struct Listed {
     pub joined_at: Option<i64>,
 }
 
-/// How the list is ordered (`pQ` in 404997).
+/// How the list is ordered (`p2` in 89879).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Order {
     #[default]

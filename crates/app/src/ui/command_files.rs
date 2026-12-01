@@ -115,7 +115,7 @@ impl App {
         }
     }
 
-    /// An option with no file (`j` in 102077): its name, and a button that
+    /// An option with no file (`k` in 102077): its name, and a button that
     /// opens the file picker, which a file dropped on it stands for.
     fn empty_box(self: &Rc<Self>, option: &CommandOption) -> gtk::Widget {
         let root = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(4).margin_start(12).build();
@@ -201,7 +201,7 @@ impl App {
         });
     }
 
-    /// A file picked or dropped for `option` (`O` in 102077): refused with
+    /// A file picked or dropped for `option` (`w` in 102077): refused with
     /// an alert when its name isn't of the types the option takes, else it
     /// starts uploading at once, never converted (`allowOptimization: !1`).
     /// Only a paste replaces a file: one picked while the option holds a

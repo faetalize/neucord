@@ -318,7 +318,7 @@ pub enum Setting {
     AnimateEmoji(bool),
     /// The message box menu's Suggestions ▸ Slash Commands (194400).
     ShowCommandSuggestions(bool),
-    /// The search's cog: Search this DM or Search all DMs (252715).
+    /// The search's cog: Search this DM or Search all DMs (926916).
     CrossDmSearch(bool),
     AnimateStickers(StickerAnimation),
     DeveloperMode(bool),

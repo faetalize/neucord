@@ -1,5 +1,5 @@
 //! Our own status and custom status: shown in the account panel, set from
-//! its menu as the official client's account popout does (288944 and the
+//! its menu as the official client's account popout does (773784 and the
 //! status picker, 827827; the custom status dialog, 431273), and kept in
 //! step with what Discord shows others (see [`discord::presence`]).
 //!
@@ -22,7 +22,7 @@ use super::App;
 use super::state::now_ms;
 
 /// How long the status picker offers a status for, `None` for ever (`il`,
-/// 288944).
+/// 773784).
 const DURATIONS: [(&str, Option<u64>); 6] = [
     ("For 15 Minutes", Some(15 * 60_000)),
     ("For 1 Hour", Some(60 * 60_000)),
@@ -72,7 +72,7 @@ fn focus_item(label: &str, target: &str) -> gio::MenuItem {
     item
 }
 
-/// Focus Mode's submenu (288944): the times it can last, as the status
+/// Focus Mode's submenu (773784): the times it can last, as the status
 /// picker's have, under what it does, or until when it is on; and a way to
 /// turn it off while it is.
 fn focus_menu(focus: Option<u64>) -> gio::MenuItem {

@@ -108,7 +108,7 @@ pub struct Media {
 
 impl Component {
     /// Whether the client turns it off while another interaction of the
-    /// message is on its way, or where we can't chat (`O` in 911408): any
+    /// message is on its way, or where we can't chat (`L` in 911408): any
     /// button but a link, and any menu.
     pub fn is_interactive(&self) -> bool {
         match self {

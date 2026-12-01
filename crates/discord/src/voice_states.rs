@@ -35,7 +35,7 @@ pub struct VoiceState {
 }
 
 impl VoiceState {
-    /// What the client does with a record of a voice state (`eH` in 225123):
+    /// What the client does with a record of a voice state (`eK` in 225123):
     /// one without a channel is the user leaving. `None` if it names no user.
     pub fn parse(value: &Value) -> Option<(Snowflake, Option<VoiceState>)> {
         let id = |v: &Value| v.as_str()?.parse().ok().map(Snowflake);

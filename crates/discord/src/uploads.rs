@@ -729,7 +729,7 @@ impl Rest {
             }
             failed += 1;
             // The client's HTTP layer waits, then asks whether it is online
-            // (the hook 555084 gives the HTTP layer, 620632) before it sends again.
+            // (the hook 253127 gives the HTTP layer, 620632) before it sends again.
             glib::timeout_future(backoff.fail()).await;
             network::await_online().await;
         }

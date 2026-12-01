@@ -14,7 +14,7 @@ that nothing else tracks, or keeping a module id, anchor or name correct. A
 line that explains a choice in Neucord or warns the next reader is a code
 comment, not an entry. If in doubt, ask FAE!!!
 
-Last checked against: stable 679544.
+Last checked against: stable 681930.
 
 ## Running a check
 
@@ -102,7 +102,7 @@ changed for unrelated reasons only needs a note in the issue.
   `CREATE_PRIVATE_THREADS`), and that the attach button outlives the message
   box turned off for want of Send Messages, as long as either thread
   permission holds (`canCreateThreads` in 989161, anchor
-  `requireCreateTherads`); the form in 903137 (anchor
+  `requireCreateTherads`); the form in 154002 (anchor
   `useDefaultThreadName`), which wants a name unless the thread is from a
   message and caps it at 100; the default name `V` in 971389 (anchor
   `rawTitle`), the archive time `Gl` in 268761 (anchor
@@ -185,13 +185,13 @@ changed for unrelated reasons only needs a note in the issue.
   offered, `T` and the view in 951727 (anchor `tapShouldOpenVotersModal`: when
   answers can be tapped, which button shows and when Vote is enabled, which
   a quarantine or a timeout turns off); the counts changing before Discord
-  answers, `D` in 180662 (anchor `optimistic`: what we had and drop goes
+  answers, `j` in 180662 (anchor `optimistic`: what we had and drop goes
   first, then the new picks); and who is offered End Poll Now, in 333881
   (anchor `end-poll-early`: our own poll, until its expiry).
 - **Pressing buttons and picking from menus** (`interaction.rs`, `Rest::interact`,
   `permissions::components_blocked`, `ui/components.rs`). The endpoint, the
   gateway events, `InteractionStore`, the component state store, when a
-  click or a pick sends and what turns components off (736157, 911408,
+  click or a pick sends and what turns components off (713235, 911408,
   257249) are watched. Not watched: the body, which 964363 builds in a
   variable (`S`, anchor `canQueueInteraction`: `application_id` is the
   message's or its author's, a DM's `guild_id` is `null`, a menu's data
@@ -207,7 +207,7 @@ changed for unrelated reasons only needs a note in the issue.
   where age-restricted commands may show), and the rule types, 1 role, 2
   user, 3 channel (`RA` in 392054); the checks a value passes, `J` in
   300541 (anchor `allowEmptyValues`); which answers show who ran the command
-  (267508): 812266 (anchor `childrenExecutedCommand`) and 268719, when
+  (267508): 730276 (anchor `childrenExecutedCommand`) and 268719, when
   `interaction`'s `name_localized ?? name` (432005) isn't empty, with `V` in
   597929 for a launch command; which words the suggestions look up, `Yn` in
   664929 (anchor `hasSpaceTerminator`); that a pending reply leaves no app's
@@ -253,7 +253,7 @@ changed for unrelated reasons only needs a note in the issue.
 - **Forum and media channels take no message** (the forum page in
   `select_channel`, `permissions::can_send`, `update_notice_bar`). Neucord
   shows the post list there, no box, and refuses to send, whatever Send
-  Messages says. Client: 903137 renders a forum view instead of the chat
+  Messages says. Client: 154002 renders a forum view instead of the chat
   for `isForumLikeChannel` (anchor `"forum channels must exist within a
   guild"`), so no message box.
 - **When a forum's post list asks for what it shows** (`forum.rs`,
@@ -295,15 +295,15 @@ changed for unrelated reasons only needs a note in the issue.
   (`ChannelMemberStore`) are watched. Not watched: the rows asked for as the
   list scrolls, `NJ` in 361610 (anchor `GUILD_SUBSCRIPTIONS_CHANNEL`), the
   first page and the five channels kept (36124), the 50 ms wait
-  (`updateSubscription` in 903137, anchor `updateMaxContentFeedRowSeen`), the
+  (`updateSubscription` in 154002, anchor `updateMaxContentFeedRowSeen`), the
   hash that names a list (`v3` in 181370, called by the store's `D`), and
-  which channels have a list: `renderSidebar` in 903137 (anchor
+  which channels have a list: `renderSidebar` in 154002 (anchor
   `private-channel-recipients`), with a group DM's order in `sS`.
 - **How much history is fetched** (`discord::history`, `Page::query`).
   `FONT_SIZES`, the page around a message (`focusMessage`) and how many
   messages stay loaded (`truncate`) are watched. The rest isn't, and its
   limits are numbers written into the code: the first page is `o` and `h`
-  in 326337; the rest is in the scroll manager in 812266 (anchor
+  in 326337; the rest is in the scroll manager in 730276 (anchor
   `loadMorePausedUntilUserScroll`): the size in `loadMore`, the distances in
   `getOffsetToTriggerLoading`, what holds loading back in
   `isScrollLoadingDisabled`, and what lifts a pause in `handleMouseUp` and
@@ -450,7 +450,7 @@ changed for unrelated reasons only needs a note in the issue.
 - **Which emoji we offer, and what goes into a message** (`emoji.rs`,
   `ui/emoji.rs`, `ui/composer.rs`). The reasons an emoji can't be sent
   (`getEmojiUnavailableReason`) and the roles, names and ranking in
-  `EmojiStore` are watched. The picker in 863576 (anchor `emojiGrid`) hides
+  `EmojiStore` are watched. The picker in 484333 (anchor `emojiGrid`) hides
   `DISALLOW_EXTERNAL` and shows the rest locked. `:`
   autocomplete is `e_` in 496533 (anchor `queryEmojiResults`): two
   characters at least, only emoji we may send. What a message says for a
@@ -474,7 +474,7 @@ changed for unrelated reasons only needs a note in the issue.
   is `YB` in 631576, anchor `STICKER_PACKS_FETCH_START`); the request and
   the hour they stay loaded (`StickersPackStore`) are watched. A pick sends
   at once only from an empty box with no files and no sticker waiting, else
-  the sticker waits and goes with the message (`nm` in 989161, anchor
+  the sticker waits and goes with the message (`nE` in 989161, anchor
   `getStickerPreview`).
 - **Reacting** (`reactions.rs`, `Rest::add_reaction`, `ui/reactions.rs`,
   `ui/reactors.rs`). The counting on a message (`addReaction`,
@@ -503,7 +503,7 @@ changed for unrelated reasons only needs a note in the issue.
   suggestions are asked once for each query the results show, when they scroll
   to within 1180 px of their end (`handleScroll` in 884037). A pick sends the
   link as the message at once, with a reply, leaving the box, its files and a
-  waiting sticker alone, or with Shift puts it in the box (`nd` in 989161,
+  waiting sticker alone, or with Shift puts it in the box (`nu` in 989161,
   anchor `source_object: "GIF Picker"`; `handleSendMessage` in 5206, anchor
   `isGif`). Either way a result with an id is reported, `{id, q}` (`g4` in
   497685).
@@ -522,7 +522,7 @@ changed for unrelated reasons only needs a note in the issue.
   (anchor `guild_connections`) with 920268 (anchor `GUILD_APP`) picks
   `connections_role_id`. A note is asked for once a session by 612630 (anchor
   `USER_NOTE_LOAD_START`) wherever one renders, the popout (243166) and the
-  user menu (497600) included. The panel beside a DM (`ob` in 903137, anchor
+  user menu (497600) included. The panel beside a DM (`oT` in 154002, anchor
   `type: "sidebar"`) asks for `type=sidebar` with mutual servers, and for
   anyone but a bot the friends. The list of mutual friends is asked for
   once its section opens and the held one isn't as long as the count (229187,
@@ -531,7 +531,7 @@ changed for unrelated reasons only needs a note in the issue.
   `getCollectiblesItemAssetUrl` in 746002). A banner's `size` is the smallest
   of the list `kr` picks from (776231, anchor `3072, 4096`; `cdn::SIZES`)
   that holds its width times the screen's scale: the popout's `bannerWidth`
-  (watched), which the panel takes too (`specOverrides` in 903137).
+  (watched), which the panel takes too (`specOverrides` in 154002).
 - **What a settings change puts in the save** (`Setting::written`,
   `SettingsSync::edit`). The save, its timing and the schema are watched
   (`updateAsync`, `markDirty`, `persistChanges`, the protos). Not watched, as
@@ -581,7 +581,7 @@ changed for unrelated reasons only needs a note in the issue.
     `GIFPickerViewStore` lists; 649529 (anchor `favoritesTile`) the Favorites
     tile and its search, 996566 the order, 439401 the star.
   - The star on a message's GIF (`ui/favorites.rs`, `discord::gifs::Starred`):
-    190854 (anchor `gifFavoriteButton`) gives it to an attachment with a size
+    197832 (anchor `gifFavoriteButton`) gives it to an attachment with a size
     that the proxy serves as `.gif`, or `.webp` or `.avif` flagged
     animated; 343552 (anchor `gifSrc`) to an embed's image or video, where
     Klipy's thumbnail is `gifSrc`, a GIF link is filed under its page and a
@@ -593,7 +593,7 @@ changed for unrelated reasons only needs a note in the issue.
   - 333881 (anchor `quickreact-`) offers up to four quick reactions from 822123
     (`getEmojiInPriorityOrder`), without Nitro-locked emoji and five faces,
     sent with the location "Message Context Menu".
-  - The picker opening loads the settings (863576), and so does the GIF
+  - The picker opening loads the settings (201614), and so does the GIF
     picker (683973), a sticker search, an emoji search (997625) and the command
     lists (`F` in 56494).
 - **The skin tone** (`Setting::SkinTone`, `UnicodeEmoji::toned`). 554375
@@ -602,7 +602,7 @@ changed for unrelated reasons only needs a note in the issue.
   `defaultDiversityChild`) shows and sends an emoji's variant for the tone.
 - **The server privacy rows** (`Privacy::direct_messages`,
   `Privacy::message_requests`, `ui/privacy.rs`). The schema, the enums and
-  the flag bits are watched. Not watched, all in 404997 (anchors
+  the flag bits are watched. Not watched, all in 89879 (anchors
   `PERMISSIONS_MESSAGE_REQUESTS_SETTING`, `FRIEND_REQUESTS_EVERYONE_SETTING`):
   what each row shows and disables, `useValue` and `useDisabled`; that
   changing a default asks whether to apply it to every server, and writes
@@ -664,7 +664,7 @@ changed for unrelated reasons only needs a note in the issue.
   messages. Which channels the sidebar lists, by Hide Muted Channels (153594)
   and folds: `computeState` in 791513 (anchor `hideMutedChannels`).
 - **The unread count** (`badge.rs`, `State::rail_signature`), on the icon and
-  in the title. The sum and the dot are in the app component of 555084
+  in the title. The sum and the dot are in the app component of 253127
   (anchor `getDisableUnreadBadge`): every server's and DM's mentions plus
   friend requests, or a dot when that is 0 and a server is unread. The title
   prefix is `notificationCount` in 726249, and Linux's icon takes only the
@@ -703,11 +703,11 @@ changed for unrelated reasons only needs a note in the issue.
   browser opens and none was asked for, and the next within 200px of the
   list's end (`R` in 628707), both only with Read Message History. Its
   active sections are `jO` there. The header button is in
-  `renderHeaderToolbar` (903137, anchor `"browser"`): text and announcement
+  `renderHeaderToolbar` (154002, anchor `"browser"`): text and announcement
   channels, and threads outside forums; 494208 disables it behind the age gate.
   `Fr` skips a moderator report channel only once its "show resolved" is off,
   which starts on (212007, anchor `report-to-mod-channel-storage`). A box under a message shows only for
-  a known thread of a message with `HAS_THREAD` (`as` in 190854).
+  a known thread of a message with `HAS_THREAD` (`r7` in 197832).
 - **Where a thread opens** (`threads::Viewed::anchor`). `P` in 123363: its
   start the first time (no read state on any client, not among the
   `viewedThreadIds` kept 90 days), else where we left off if it has unread
@@ -718,7 +718,7 @@ changed for unrelated reasons only needs a note in the issue.
   `useReducedMotion`), where the pointer or `gifAutoPlay` moves them; which
   surface lets its row count as the pointer is each avatar hook call's
   `animateOnHover` (549587 for messages, anchor `ANIMATE_CHAT_AVATAR`). Server
-  icons: the hovered flag into `getIconURL` in 255676 (anchor
+  icons: the hovered flag into `getIconURL` in 54982 (anchor
   `guildbar.AVATAR_SIZE`). Emoji: 565645 (anchor `registerAnimatedElementRef`)
   and the visibility manager in 830178, whose cap of 100 is in the watched
   `handleVisible` and `potentiallyAnimateNewNode`. Stickers: `Qn` in 378058.
@@ -731,9 +731,9 @@ changed for unrelated reasons only needs a note in the issue.
   watched: the 202 retry and its `attempts` field (`fetch` in 177068, anchor
   `retry-after`), the filters and their patterns (224467, anchor
   `attachment_extension`; the offered ones in 5990), how tokens become the
-  query (`Zf` in 822382, anchor `min_id`), when it sends (`te` in 586944,
+  query (`Zf` in 822382, anchor `min_id`), when it sends (`to` in 804227,
   anchor `PERFORM_SEARCH`: Enter, 500 ms, and not while one is under way),
-  the sort and page requests (`E`, `N` in 252715), the 10 000 results of 400
+  the sort and page requests (`m`, `g` in 926916), the 10 000 results of 400
   pages (477654), where a DM or a server is searched
   (775427, anchor `isCrossDmSearchEnabled`) and the result menu (847342).
   Searching every DM at once (`isCrossDmSearchEnabled`) is a POST to
@@ -747,7 +747,7 @@ changed for unrelated reasons only needs a note in the issue.
   state (`QuickSwitcherStore`), the channel, server and group DM queries,
   the single-kind refetch, the unread, mention and speaker lists and the
   scoring (997625) are watched. Not watched: the prefixes and what each
-  result opens (`V` and `K` in 793322, anchor `USER_GLOBAL`), `mod+k` and
+  result opens (`H` and `$` in 793322, anchor `USER_GLOBAL`), `mod+k` and
   `mod+t` (161388, anchor `QUICKSWITCHER_SHOW`), and how people rank (the
   worker, 787578, anchor `USER_RESULTS`).
 
@@ -773,14 +773,14 @@ changed for unrelated reasons only needs a note in the issue.
   `is_inventory_card`). The link regexes are 659674's (anchor `game-shops`);
   the profile one only applies under the experiment
   `2026-08-profile-embed-rendering` (168543), and the inventory entry kinds
-  that have a card are the ones `renderEmbeds` in 190854 lists.
+  that have a card are the ones `renderEmbeds` in 197832 lists.
 - **Embed media without a size is dropped, and embeds sharing a URL merge**
   (`EmbedMedia::sized`, `merge` in `embed.rs`). Client: 659674 (anchor
   `uniqueId("embed_")`).
 - **A spoilered link covers every embed** (`has_spoilered_link`). Client:
   354777 (`hasSpoilerEmbeds`).
 - **Attachments the client hides** (`Attachment::is_hidden`). Client:
-  `renderAttachments` in 190854 drops `IS_THUMBNAIL`.
+  `renderAttachments` in 197832 drops `IS_THUMBNAIL`.
 - **The message menu** (`MESSAGE` in `ui/menus.rs`). Client: 333881
   builds it; Neucord keeps its sections and order. The Copy ID group (Message
   Details, or Copy Message ID without it) comes before the media group, and
@@ -805,7 +805,7 @@ changed for unrelated reasons only needs a note in the issue.
   under `2026-07-attachment-image-ladder` sizes snap to its ladder,
   `cdn::Ladder` and `requested_size`) fed
   by `getRatio` in 619517, zoom is 2.5 and the original it loads is `XW` in
-  803316. What opens together, and as what, is `renderAttachments` in 190854
+  803316. What opens together, and as what, is `renderAttachments` in 197832
   (anchor `Media Mosaic`: only with several; an extension decides, 273185,
   which `Rr` in 731068 reads) and `renderImage` in 265705; a video needs its
   size and a proxied file (541041). Which types copy and save is in 253400

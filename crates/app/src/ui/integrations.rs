@@ -31,7 +31,7 @@ use super::slash::Keep;
 
 /// What a GIF is shown at: this high, as wide as its ratio makes it.
 const GIF_HEIGHT: i32 = 100;
-/// A sticker's row (`eT` in 927659).
+/// A sticker's row (`eL` in 927659).
 const STICKER: i32 = 40;
 
 /// What the popup holds now.
@@ -64,7 +64,7 @@ pub(super) struct View {
     stickers: gtk::ListBox,
     shown: RefCell<Shown>,
     /// The trimmed `/gif` query last seen: the search goes only when it
-    /// changes (`E` in 31498's `queryResults`).
+    /// changes (`S` in 31498's `queryResults`).
     asked: RefCell<Option<String>>,
 }
 
@@ -546,7 +546,7 @@ impl App {
                 buffer.set_text(&url);
                 buffer.place_cursor(&buffer.end_iter());
             }
-            // `nm` in 989161's `BUILT_IN_INTEGRATION` arm, where the box's text never
+            // `nE` in 989161's `BUILT_IN_INTEGRATION` arm, where the box's text never
             // counts: alone it goes at once and the box clears whatever the send does;
             // with files or a sticker waiting it waits instead, and the command stays.
             Picked::Sticker(entry) => {

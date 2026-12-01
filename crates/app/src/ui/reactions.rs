@@ -115,7 +115,7 @@ enum Settled {
 
 /// Whether `key` with `state` held is the key that opens the reaction picker
 /// on a focused message: `+` (`TOGGLE_REACTION_POPOUT` in the message's key
-/// handler, 812266), with no modifier but Shift.
+/// handler, 730276), with no modifier but Shift.
 fn opens_reaction_picker(key: gtk::gdk::Key, state: gtk::gdk::ModifierType) -> bool {
     use gtk::gdk::{Key, ModifierType};
     let others =
@@ -146,7 +146,7 @@ impl App {
             .and_then(|item| item.item().and_downcast::<glib::BoxedAnyObject>())
             .map(|object| object.borrow::<Message>().clone());
         let (Some(cell), Some(message)) = (cell, message) else { return glib::Propagation::Proceed };
-        // `t`: the thread of the message (812266), as that handler checks keys with no modifier named.
+        // `t`: the thread of the message (730276), as that handler checks keys with no modifier named.
         if matches!(key, gtk::gdk::Key::t | gtk::gdk::Key::T)
             && message.thread_starter().is_none()
             && self.thread_shortcut(&message)
@@ -172,7 +172,7 @@ impl App {
 
     /// The bar over a row: the reactions we use most, three, as buttons that
     /// react or take the reaction back, and the button that adds another
-    /// (`nA` and `nc` in 812266), where reactions can be added to `message`.
+    /// (`nu` and `ni` in 730276), where reactions can be added to `message`.
     pub(super) fn hover_reactions(self: &Rc<Self>, parts: &super::message_row::Parts, message: &Message) {
         while let Some(child) = parts.quick.first_child() {
             parts.quick.remove(&child);
@@ -285,7 +285,7 @@ impl App {
     /// The reactions under `message`, and the button that adds another:
     /// nothing without a reaction, or where the account hides them. A
     /// thread's first message stands for one in the parent and shows none
-    /// (`renderReactions: false` in 812266). The add button's picker opens over
+    /// (`renderReactions: false` in 730276). The add button's picker opens over
     /// `content`, which stays while the row is built again: the button
     /// itself goes with the next change, and a picker left on it would
     /// outlive it.

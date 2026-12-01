@@ -22,9 +22,9 @@ pub const MAX_RESULTS: u64 = 10_000;
 pub const MAX_PAGES: u64 = 400;
 /// How often a search that Discord is still indexing for is asked again.
 pub const MAX_ATTEMPTS: u32 = 5;
-/// The search box takes this much (`e.insertText` in 586944).
+/// The search box takes this much (`e.insertText` in 804227).
 pub const MAX_QUERY: usize = 512;
-/// The client waits this long after Enter before it sends (`te` in 586944).
+/// The client waits this long after Enter before it sends (`to` in 804227).
 pub const DEBOUNCE: Duration = Duration::from_millis(500);
 
 /// Where a search looks: a whole server, one DM, or every DM at once.
@@ -766,7 +766,7 @@ fn component(text: &str) -> String {
     glib::uri_escape_string(text, Some("!*'()"), false).to_string()
 }
 
-/// Whether a request is worth sending (`K` in 586944): something is asked for.
+/// Whether a request is worth sending (`K` in 804227): something is asked for.
 pub fn askable(tokens: &[Token]) -> bool {
     !tokens.is_empty() && !fields(tokens).is_empty()
 }

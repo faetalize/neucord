@@ -228,7 +228,7 @@ impl Sending {
 }
 
 /// A file added to an app's form: its channel's `InteractionModal` draft
-/// in the client, under the form's `custom_id` (257249 `R`).
+/// in the client, under the form's `custom_id` (257249 `y`).
 pub(super) struct FormUpload {
     pub(super) channel: Snowflake,
     pub(super) custom_id: String,
@@ -504,7 +504,7 @@ impl App {
         let drafts = &self.drafts;
         let channel = self.attach_channel();
         // The menu holds more than files: it shows wherever anything in it does.
-        // A command's app icon takes its place (`eQ` in 5206).
+        // A command's app icon takes its place (`e1` in 5206).
         drafts.attach.set_visible(
             (channel.is_some()
                 || self.voice_channel().is_some()
@@ -603,7 +603,7 @@ impl App {
             move |view| {
                 let Some(this) = this.upgrade() else { return };
                 // With a command in the box, a file goes to its file option (84046),
-                // which takes one without Attach Files (`nE` in 989161).
+                // which takes one without Attach Files (`ng` in 989161).
                 let pasted = match this.slash.is_active() {
                     true => Some(this.clipboard_pasted().0),
                     false => this.composer_paste().map(|(pasted, _)| pasted),
@@ -1008,7 +1008,7 @@ impl App {
     }
 
     /// A command's or a form's file (`setFile` with `allowOptimization: !1`,
-    /// 102077 and 736157): never converted, with no spoiler or edit button,
+    /// 102077 and 713235): never converted, with no spoiler or edit button,
     /// and a remove button (tooltip `remove`) that calls `removed`, which
     /// decides what taking it back does. Its upload starts at once, unless
     /// `CloudUpload.upload` (48325) would turn it down before any request:

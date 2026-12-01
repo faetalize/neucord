@@ -336,7 +336,7 @@ fn change_to(old: &Parsed, new: &Rendered, caret: Option<Caret>) -> Change {
 
 /// What a range deletion, an undo or a paste left wrong, set right: ends
 /// missing, ends or keys that are no pill's, keys whose text isn't an
-/// option's any more, the name's space when pills follow (`O` in 870748),
+/// option's any more, the name's space when pills follow (`w` in 870748),
 /// the space between outside text and a key, and line breaks anywhere but
 /// a STRING value, which become spaces (`insertText` in 68059). `caret`
 /// stays where it was in what is kept.
@@ -856,7 +856,7 @@ fn text_before(line: &Line, text: &[char], index: usize) -> Option<usize> {
     (end > start).then_some(end - 1)
 }
 
-/// Backspace where the caret touches a pill (`v` in 68059, `deleteBackward`):
+/// Backspace where the caret touches a pill (`O` in 68059, `deleteBackward`):
 /// in an empty value, the pill goes; right after a pill, its last char goes
 /// (or the pill, if empty); at a value's start, the char before the pill
 /// goes (or the pill before it, likewise, or the name's last char). `None`
@@ -1022,7 +1022,7 @@ impl OptionStates {
         OptionStates { states, active: None }
     }
 
-    /// The box or its caret changed (`R` in 870748): `all` checks every
+    /// The box or its caret changed (`O` in 870748): `all` checks every
     /// option (on activation, with `allow_empty`); otherwise the option the
     /// caret just left is checked, and one that failed and has (or had) a
     /// pill, so its error follows the typing. A result is kept only where

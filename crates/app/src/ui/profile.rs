@@ -1,6 +1,6 @@
 //! A user's profile, in the popout the client opens from a name, an avatar,
 //! a mention or a member list row (`342296`, drawn by `395377`), in the panel
-//! beside a DM (`ob` in 903137), and the menu on those places
+//! beside a DM (`oT` in 154002), and the menu on those places
 //! (`user-context`, 107632). Asking for the profile and keeping it is
 //! [`discord::profile`]'s; this draws what it holds.
 
@@ -36,7 +36,7 @@ pub(super) struct UserTarget {
 
 /// A banner's width and height as the client draws it: the popout's
 /// (`bannerWidth` and `bannerHeight` of `POPOUT` in 207634), which the panel
-/// takes too (`specOverrides` in 903137). The popout is as wide as its banner.
+/// takes too (`specOverrides` in 154002). The popout is as wide as its banner.
 const BANNER: (i32, i32) = (300, 105);
 const WIDTH: i32 = BANNER.0;
 const AVATAR: i32 = 80;

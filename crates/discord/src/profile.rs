@@ -28,7 +28,7 @@ pub enum Surface {
 }
 
 /// A profile asked for, as the client puts it: the query and what goes in it
-/// (`342296` for a popout, the panel's renderer in 903137).
+/// (`342296` for a popout, the panel's renderer in 154002).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Request {
     pub surface: Surface,

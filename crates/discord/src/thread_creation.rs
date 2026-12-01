@@ -18,7 +18,7 @@ pub const FROM_MESSAGE_MENU: &str = "Message";
 /// `location` of /thread's request (12115).
 pub const FROM_SLASH_COMMAND: &str = "Slash Command";
 /// `location` of the `t` key on a focused message, and of the nudge in the
-/// reply bar (`Tv` is given them, 812266 and 989161).
+/// reply bar (`Tv` is given them, 730276 and 989161).
 pub const FROM_SHORTCUT: &str = "Message Shortcut";
 pub const FROM_REPLY_NUDGE: &str = "Reply Chain Nudge";
 
@@ -28,7 +28,7 @@ pub const NUDGE_AFTER: usize = 2;
 const CHAIN_LIMIT: usize = 10;
 
 /// How many of the messages a reply continues are replies themselves, up to
-/// ten (`C` in 989161): from `start`, the message being replied to, follow
+/// ten (`S` in 989161): from `start`, the message being replied to, follow
 /// what each replies to as far as `reply_to` knows it (it gives what a message
 /// we hold replies to, none for any other message or one we don't hold).
 pub fn reply_chain_length(
@@ -53,7 +53,7 @@ pub fn nudge_text(chain: usize) -> String {
 }
 
 /// The longest name the client's name box takes, in UTF-16 units (`sA` in
-/// 903137).
+/// 154002).
 pub const NAME_MAX: usize = 100;
 
 /// What the name box shows where nothing is typed (`Nb2/RE`), and what a
@@ -181,7 +181,7 @@ pub enum Missing {
     Message,
 }
 
-/// What the form lacks (`submit` in 903137): a name where the thread isn't
+/// What the form lacks (`submit` in 154002): a name where the thread isn't
 /// from a message, and something to say, text, a sticker or a file. A name
 /// of spaces counts as empty here, though it is sent as it is.
 pub fn missing(from_message: bool, name: &str, text: &str, has_more: bool) -> Vec<Missing> {

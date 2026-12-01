@@ -27,7 +27,7 @@ const LIMIT_NARROWED: usize = 100;
 /// Channels remembered for "Previous Channels".
 pub const HISTORY: usize = 8;
 
-/// What a prefix narrows a query to (`AT` in 926140, and `V` in 793322).
+/// What a prefix narrows a query to (`AT` in 926140, and `H` in 793322).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
     /// `@`: people, friends first.
@@ -65,7 +65,7 @@ pub struct Query {
     pub mode: Option<Mode>,
 }
 
-/// Split what was typed into a prefix and a query (`V` in 793322): the mode
+/// Split what was typed into a prefix and a query (`H` in 793322): the mode
 /// follows the first character, and the first prefix character found
 /// anywhere is cut out, so `foo#bar` searches `foobar` everywhere.
 pub fn parse(input: &str) -> Query {

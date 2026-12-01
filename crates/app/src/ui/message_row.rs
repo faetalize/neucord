@@ -77,7 +77,7 @@ pub(super) struct Parts {
     pub(super) thread_slot: gtk::Box,
     pub(super) thread: RefCell<Option<gtk::Widget>>,
     /// The quick reactions at the start of the bar and the button that adds
-    /// one (`nA` and `nc` in 812266), filled in as the row is.
+    /// one (`nu` and `ni` in 730276), filled in as the row is.
     pub(super) quick: gtk::Box,
     pub(super) react_button: gtk::Button,
     pub(super) edit_button: gtk::Button,

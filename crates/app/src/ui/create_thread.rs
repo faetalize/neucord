@@ -51,7 +51,7 @@ pub(super) const MESSAGE_MENU: Entry<MessageTarget> = Entry::Item(Item {
 });
 
 /// View Thread in a message's menu, on one that started a thread we may see
-/// (`view-thread` in 812266, where Create Thread isn't offered): it opens the thread.
+/// (`view-thread` in 730276, where Create Thread isn't offered): it opens the thread.
 pub(super) const VIEW_THREAD: Entry<MessageTarget> = Entry::Item(Item {
     name: "view-thread",
     label: "View Thread",
@@ -82,7 +82,7 @@ pub(super) struct Form {
     /// What Create does, which a sticker picked from an empty form does too.
     submit: RefCell<Option<Rc<dyn Fn()>>>,
     /// The wait slowmode asks before another thread, which the client shows
-    /// and doesn't hold Create for (903137).
+    /// and doesn't hold Create for (154002).
     slowmode: gtk::Label,
     create: gtk::Button,
     /// While the files go up, which the message waits for.
@@ -204,7 +204,7 @@ impl App {
         form.name.grab_focus();
     }
 
-    /// The `t` key on a focused message (812266): a thread from it where one
+    /// The `t` key on a focused message (730276): a thread from it where one
     /// may be started, else the thread it started, if we may see it. Whether
     /// it did something, which then takes the key.
     pub(super) fn thread_shortcut(self: &Rc<Self>, message: &Message) -> bool {
@@ -516,7 +516,7 @@ impl App {
         self.refresh_thread_guard(form);
     }
 
-    /// What a pick does in the form (`nm` in 989161): with nothing else in
+    /// What a pick does in the form (`nE` in 989161): with nothing else in
     /// it, Create at once with the sticker alone, as a box sends one; else
     /// it waits for the message. Create turning it down (no name, say) keeps
     /// nothing, as the client does.

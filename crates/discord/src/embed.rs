@@ -353,7 +353,7 @@ impl Embed {
     }
 
     /// What the star on the embed's picture or GIF link favourites: the inputs
-    /// `cP` (190854) gives `b` (343552). The picture is the image or else the
+    /// `cp` (197832) gives `b` (343552). The picture is the image or else the
     /// video, through the proxy where there is one. A GIF link is filed
     /// under its page, another embed under its image's or video's own link.
     /// Klipy's still-animated file is its thumbnail. A video makes it a
@@ -493,7 +493,7 @@ pub fn visible(message: &Message, settings: &MediaSettings, profile_links: bool)
 }
 
 /// The article embeds the client leaves out for links to its own pages
-/// (`renderEmbeds` in 190854, the tests in 659674): the shop, a game's shop
+/// (`renderEmbeds` in 197832, the tests in 659674): the shop, a game's shop
 /// page, a game's page and, with the experiment on, a user's profile.
 fn is_shop_or_profile_article(embed: &Embed, profile_links: bool) -> bool {
     let Some(url) = embed.url.as_deref().filter(|_| embed.kind == EmbedKind::Article) else { return false };

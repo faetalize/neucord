@@ -1067,7 +1067,7 @@ impl BuiltIns {
 }
 
 /// What the message box's `/` offers (`ta` in 496533, and the bare `/`'s
-/// browser, `ed` in 989161): while a reply is pending
+/// browser, `eu` in 989161): while a reply is pending
 /// (`canOnlyUseTextCommands`), no app's commands and only the built-ins
 /// that write text (`NEW_TEXT_ONLY`).
 pub fn offer(replying: bool) -> Offer {
@@ -1157,7 +1157,7 @@ pub struct Browsed<'a> {
     pub commands: Vec<Found<'a>>,
 }
 
-/// What a bare `/` lists: the client's command browser (`ed` in 989161,
+/// What a bare `/` lists: the client's command browser (`eu` in 989161,
 /// through `XC` and `ei` in 264322), the commands `offer` and `builtins`
 /// allow in sections. The used most come first when any count here (at most
 /// [`FREQUENTLY_USED`], by score, each still in its own section too), then

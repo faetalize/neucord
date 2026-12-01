@@ -486,7 +486,7 @@ impl App {
         self.refresh_line();
     }
 
-    /// Check the options as the caret or the text moved on (`R` in 870748,
+    /// Check the options as the caret or the text moved on (`O` in 870748,
     /// see [`OptionStates::update`]).
     fn check_options(&self, line: &Line, text: &str, all: bool, allow_empty: bool) {
         let pill = command_line::active(line, self.cursor()).map(|p| p.option.clone());
@@ -602,7 +602,7 @@ impl App {
         slot.as_ref()?.command.options.iter().find(|o| o.name == pill.option).map(|o| o.kind)
     }
 
-    /// The app's picture in the attach button's place (`eQ` in 5206,
+    /// The app's picture in the attach button's place (`e1` in 5206,
     /// `getApplicationIconURL` with `botIconFirst`): the bot's avatar in
     /// this server, else its own, else the app's icon, never animated; a
     /// symbolic icon without one. Its tooltip names the bot, else the app.

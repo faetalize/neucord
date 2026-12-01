@@ -213,7 +213,7 @@ impl App {
     }
 
     /// What the search of every DM asked of, under its count: "in all Direct
-    /// Messages", or in how many the `in:` filters named (`f` in 252715).
+    /// Messages", or in how many the `in:` filters named (`j` in 926916).
     fn dms_scope(&self) -> String {
         let state = self.account.state.borrow();
         let text = state.searches.get(&Context::Dms).map(|s| s.text.clone()).unwrap_or_default();
@@ -317,7 +317,7 @@ impl App {
         let known = self.search_known(context);
         let agreed = self.age_agreed();
         let tokens = known.tokens(context, &text);
-        // Filters given nothing are cut out before asking (`K` in 586944).
+        // Filters given nothing are cut out before asking (`K` in 804227).
         let text = search::cleaned(&text, &tokens);
         let tokens = known.tokens(context, &text);
         let fields = search::fields(&tokens);
@@ -557,7 +557,7 @@ impl View {
                     let saved = state.searches.entry(view.context).or_default();
                     (saved.sort != sort, saved.status == Status::Searching)
                 };
-                // Not while a search is under way (`E` in 252715).
+                // Not while a search is under way (`m` in 926916).
                 if changed && !busy {
                     if let Some(saved) = app.account.state.borrow_mut().searches.get_mut(&view.context) {
                         saved.sort = sort;
@@ -944,7 +944,7 @@ impl App {
 }
 
 /// The cog beside the sort: Search this DM or Search all DMs, as the account's
-/// default (`eo` in 252715).
+/// default (`e0` in 926916).
 fn search_settings(app: &Rc<App>, every_dm: bool) -> gtk::MenuButton {
     let one = gtk::CheckButton::builder().label("Search this DM").active(!every_dm).build();
     let all = gtk::CheckButton::builder().label("Search all DMs").active(every_dm).group(&one).build();

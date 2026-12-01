@@ -290,7 +290,7 @@ impl App {
         });
         self.reply_bar.append(&cancel);
         area.append(&self.reply_bar);
-        // A long chain of replies is offered a thread, which ends the reply (`t_` in 989161).
+        // A long chain of replies is offered a thread, which ends the reply (`tb` in 989161).
         let start = gtk::Button::builder().label("Create Thread").css_classes(["flat", "link"]).build();
         start.connect_clicked({
             let this = Rc::downgrade(self);

@@ -9,7 +9,7 @@ use crate::experiments::Experiments;
 
 /// The bar follows the device's button choices: variant 1 of the Apex user
 /// experiment (its `enabled`), which also shows their switches (`tL` in
-/// 404997).
+/// 89879).
 pub fn customizable(experiments: &Experiments, me: Snowflake) -> bool {
     experiments.apex_user(me, "2026-06-chat-bar-customization").is_some_and(|a| a.variant == 1)
 }
@@ -31,7 +31,7 @@ pub fn attach_launcher(customizable: bool, prefs: Prefs) -> bool {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Bar {
     /// The box shows: the channel takes our messages. Where it doesn't, the
-    /// client's buttons draw nothing (`disabled`, `nE` in 989161) and
+    /// client's buttons draw nothing (`disabled`, `ng` in 989161) and
     /// Neucord's notice bar stands in for the box. It also stands for `f` in
     /// 167074, which the Apps button and the attach menu's Use Apps need:
     /// not pending, Send Messages outside a DM, and not `UJ` in 406704 (a
@@ -42,7 +42,7 @@ pub struct Bar {
     /// has the emoji button and none of the others.
     pub editing: bool,
     /// A voice recording waits in the channel, which the client draws in
-    /// place of the box and the whole bar (`tH` in 989161).
+    /// place of the box and the whole bar (`tY` in 989161).
     pub recording: bool,
     /// A slash command is active (`getActiveCommand`): the client draws no
     /// GIF or sticker button beside it (`null == K`).
@@ -88,7 +88,7 @@ pub struct Shown {
     /// holds the command's text.
     pub send_enabled: bool,
     /// The character count, which Neucord draws in the row a recording
-    /// takes. A command has none (`tk` in 989161).
+    /// takes. A command has none (`ty` in 989161).
     pub count: bool,
     /// The command's app icon, in the attach button's place (`eY` in
     /// 5206).

@@ -247,7 +247,7 @@ impl Poll {
         counts.filter(|c| c.me_voted).map(|c| c.id).collect()
     }
 
-    /// Make our votes `answers`, before Discord has said so (`D` in 180662):
+    /// Make our votes `answers`, before Discord has said so (`j` in 180662):
     /// what we had and don't pick is taken back first, then the new ones are
     /// counted. The gateway repeating them changes nothing.
     pub fn set_my_votes(&mut self, answers: &[u32]) {

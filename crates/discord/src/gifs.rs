@@ -176,7 +176,7 @@ impl Gif {
 }
 
 /// What a star on a GIF hands `wg` (497685): the picker's results, and a GIF
-/// of a message (`b` in 343552 for an embed's, `cF` in 190854 for an
+/// of a message (`b` in 343552 for an embed's, `cj` in 197832 for an
 /// attachment's).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Starred {
@@ -226,7 +226,7 @@ impl Starred {
         is_favorite(favorites, &self.url)
     }
 
-    /// The star on an attachment (`cF`, 190854): one the proxy serves as a
+    /// The star on an attachment (`cj`, 197832): one the proxy serves as a
     /// GIF, or as a WebP or AVIF flagged animated, and that has a size. The
     /// proxied link is the picture, and the attachment's own the link.
     pub fn attachment(attachment: &crate::Attachment) -> Option<Starred> {
@@ -323,7 +323,7 @@ fn names(url: &str, extensions: &[&str], ends: &[char]) -> bool {
 
 /// An image the client shows from an answer: the store strips the scheme
 /// (`g`, 821102), so it loads over the page's own, and Discord's media
-/// proxy is asked to keep it animated (`F`, 884037).
+/// proxy is asked to keep it animated (`b`, 884037).
 fn preview_url(src: &str) -> String {
     let without = src.strip_prefix("https:").or_else(|| src.strip_prefix("http:")).unwrap_or(src);
     let url = if without.starts_with("//") { format!("https:{without}") } else { without.to_owned() };
