@@ -14,7 +14,7 @@ that nothing else tracks, or keeping a module id, anchor or name correct. A
 line that explains a choice in Neucord or warns the next reader is a code
 comment, not an entry. If in doubt, ask FAE!!!
 
-Last checked against: stable 679544.
+Last checked against: stable 681930.
 
 ## Running a check
 
