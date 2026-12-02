@@ -212,18 +212,19 @@ pub enum Shown {
     /// A picture that doesn't move, or the first frame of one that does:
     /// WebP (`getFormatQuality`, 619517).
     Still,
-    /// A picture left as it is so it moves: a GIF stays a GIF, and a WebP
-    /// or AVIF flagged as animated says so.
+    /// A picture left moving: a GIF stays a GIF, and anything else says it
+    /// moves, as WebP.
     Moving,
 }
 
 /// Ask Discord's media proxy for an image as the client's image component
 /// does (`getFormatQuality` in 619517 and `AE` in 776231): as WebP when it
 /// is a still (lossless when the original is a PNG or AVIF, so a lossy
-/// WebP doesn't degrade it), left alone when it moves (`animated=true` for
-/// a WebP or AVIF), and scaled down to `size`, so it downloads and decodes
-/// at the size it is shown. An AVIF always comes as WebP. Only the proxy
-/// converts and resizes, so any other URL comes back unchanged.
+/// WebP doesn't degrade it), and when it moves left alone if a GIF, else
+/// with `animated=true` and as WebP (`Go` and `mp` in 373570, called from
+/// `AE`), and scaled down to `size`, so it downloads and decodes at the
+/// size it is shown. An AVIF always comes as WebP. Only the proxy converts
+/// and resizes, so any other URL comes back unchanged.
 pub fn proxy_image(url: &str, size: Option<(u32, u32)>, shown: Shown) -> String {
     let host = url.strip_prefix("https://").and_then(|rest| rest.split(['/', '?']).next()).unwrap_or_default();
     let proxied =
@@ -241,14 +242,14 @@ pub fn proxy_image(url: &str, size: Option<(u32, u32)>, shown: Shown) -> String 
                 set.push(("quality", "lossless".to_owned()));
             }
         }
-        Shown::Moving => {
-            if avif {
+        // In the order the client sets them.
+        Shown::Moving if !path.ends_with(".gif") => {
+            set.push(("animated", "true".to_owned()));
+            if !path.ends_with(".webp") {
                 set.push(("format", "webp".to_owned()));
             }
-            if avif || path.ends_with(".webp") {
-                set.push(("animated", "true".to_owned()));
-            }
         }
+        Shown::Moving => {}
     }
     if let Some((width, height)) = size {
         set.push(("width", width.to_string()));
@@ -862,8 +863,13 @@ mod tests {
         );
         assert_eq!(
             moving("https://media.discordapp.net/attachments/1/2/a.avif", Some((80, 60))),
-            "https://media.discordapp.net/attachments/1/2/a.avif?format=webp&animated=true&width=80&height=60",
+            "https://media.discordapp.net/attachments/1/2/a.avif?animated=true&format=webp&width=80&height=60",
             "an AVIF is always WebP"
+        );
+        assert_eq!(
+            moving("https://media.discordapp.net/attachments/1/2/a.png", Some((80, 60))),
+            "https://media.discordapp.net/attachments/1/2/a.png?animated=true&format=webp&width=80&height=60",
+            "a flagged PNG moves, as WebP"
         );
         let gif = "https://media.discordapp.net/attachments/1/2/a.gif?ex=1";
         assert_eq!(moving(gif, None), gif, "nothing to ask: no `?` added");

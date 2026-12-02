@@ -190,10 +190,11 @@ pub struct Media {
 pub(crate) const IS_ANIMATED: u64 = 1 << 5;
 
 /// Whether an image animates, by the official client's rule: a `.gif`
-/// original, or a WebP or AVIF one flagged as animated.
+/// original, or any flagged as animated (`isAnimated` in 619517, `yt` in
+/// 373570).
 pub fn looks_animated(original: &str, flags: u64) -> bool {
     let path = original.split(['?', '#']).next().unwrap_or_default().to_ascii_lowercase();
-    path.ends_with(".gif") || (flags & IS_ANIMATED != 0 && (path.ends_with(".webp") || path.ends_with(".avif")))
+    path.ends_with(".gif") || flags & IS_ANIMATED != 0
 }
 
 impl EmbedMedia {
@@ -946,7 +947,7 @@ mod tests {
         assert!(looks_animated("https://e.com/a.GIF?x=1", 0));
         assert!(looks_animated("https://e.com/a.webp", IS_ANIMATED));
         assert!(!looks_animated("https://e.com/a.webp", 0));
-        assert!(!looks_animated("https://e.com/a.png", IS_ANIMATED));
+        assert!(looks_animated("https://e.com/a.png", IS_ANIMATED), "the flag counts whatever the file");
     }
 
     #[test]
