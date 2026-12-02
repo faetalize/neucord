@@ -33,7 +33,7 @@ pub const GATEWAY_URL: &str = "wss://gateway.discord.gg/?encoding=json&v=9&compr
 /// raises it once that week's changes are handled (`discord-watch`'s
 /// `raise-build`), so it never claims a build Neucord hasn't been compared
 /// with; one some weeks old is what a tab left open sends.
-pub const CLIENT_BUILD_NUMBER: u32 = 681930;
+pub const CLIENT_BUILD_NUMBER: u32 = 683143;
 
 /// The locale every request names: `X-Discord-Locale`, and the `locale` the
 /// client's sticker packs request carries, which are the same setting there.
