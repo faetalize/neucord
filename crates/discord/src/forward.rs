@@ -123,12 +123,15 @@ pub fn user_can_receive(user: &User) -> bool {
 }
 
 /// Whether a channel is somewhere to forward to (`E` in 223863): any group
-/// DM, else a channel that isn't a forum or media channel where we may view
-/// and send.
+/// DM, else a channel that isn't a forum, media channel or directory where we
+/// may view and send.
 pub fn channel_can_receive(guild: Option<&Guild>, channel: &Channel, me: &Account, now: i64) -> bool {
+    /// `GUILD_DIRECTORY`.
+    const DIRECTORY: u8 = 14;
     match channel.kind {
         ChannelKind::GroupDm => true,
         ChannelKind::Dm => permissions::can_send(None, channel, me, now),
+        ChannelKind::Other(DIRECTORY) => false,
         _ => !channel.kind.is_forum_like() && permissions::can_send(guild, channel, me, now),
     }
 }
@@ -415,6 +418,7 @@ mod tests {
         let g = guild(json!({}));
         assert!(channel_can_receive(Some(&g), &channel(json!({})), &me(), 0));
         assert!(!channel_can_receive(Some(&g), &channel(json!({"type": 15})), &me(), 0), "a forum");
+        assert!(!channel_can_receive(Some(&g), &channel(json!({"type": 14})), &me(), 0), "a directory");
         let read_only = guild(
             json!({"roles": [{"id": "5", "name": "@everyone", "permissions": Permissions::VIEW_CHANNEL.0.to_string()}]}),
         );
