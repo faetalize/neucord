@@ -3,6 +3,16 @@
 
 import * as acorn from "acorn";
 
+/** Whether code holds an anchor as a whole token: a name not inside a
+ * longer one, or a string literal exactly. A substring would also find
+ * `https://cdn.discordapp.com` in every asset link. */
+const names = new Map();
+export function holds(code, anchor) {
+  if (!/^[A-Za-z_$][\w$]*$/.test(anchor)) return code.includes(`"${anchor}"`) || code.includes(`'${anchor}'`);
+  if (!names.has(anchor)) names.set(anchor, new RegExp(`(?<![\\w$])${anchor.replace(/\$/g, "\\$")}(?![\\w$])`));
+  return names.get(anchor).test(code);
+}
+
 export function parse(source) {
   return acorn.parse(source, { ecmaVersion: "latest", sourceType: "script", allowHashBang: true });
 }
