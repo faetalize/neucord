@@ -89,6 +89,7 @@
 😲 astonished
 🥱 yawning_face
 🫩 face_with_bags_under_eyes
+🫪 distorted_face
 😴 sleeping sleeping_face
 🤤 drooling_face drool
 😪 sleepy sleepy_face
@@ -1523,9 +1524,90 @@
 	🕺🏽 3 man_dancing_tone3 male_dancer_tone3
 	🕺🏿 5 man_dancing_tone5 male_dancer_tone5
 	🕺🏾 4 man_dancing_tone4 male_dancer_tone4
+🧑‍🩰 ballet_dancer
+	🧑🏻‍🩰 1 ballet_dancer_tone1 ballet_dancer_light_skin_tone
+	🧑🏼‍🩰 2 ballet_dancer_tone2 ballet_dancer_medium_light_skin_tone
+	🧑🏽‍🩰 3 ballet_dancer_tone3 ballet_dancer_medium_skin_tone
+	🧑🏾‍🩰 4 ballet_dancer_tone4 ballet_dancer_medium_dark_skin_tone
+	🧑🏿‍🩰 5 ballet_dancer_tone5 ballet_dancer_dark_skin_tone
 👯 people_with_bunny_ears_partying dancers
+	👯🏻 1 people_with_bunny_ears_tone1 people_with_bunny_ears_light_skin_tone
+	🧑🏻‍🐰‍🧑🏼 1.2 people_with_bunny_ears_tone1_tone2 people_with_bunny_ears_light_skin_tone_medium_light_skin_tone
+	🧑🏻‍🐰‍🧑🏽 1.3 people_with_bunny_ears_tone1_tone3 people_with_bunny_ears_light_skin_tone_medium_skin_tone
+	🧑🏻‍🐰‍🧑🏾 1.4 people_with_bunny_ears_tone1_tone4 people_with_bunny_ears_light_skin_tone_medium_dark_skin_tone
+	🧑🏻‍🐰‍🧑🏿 1.5 people_with_bunny_ears_tone1_tone5 people_with_bunny_ears_light_skin_tone_dark_skin_tone
+	🧑🏼‍🐰‍🧑🏻 2.1 people_with_bunny_ears_tone2_tone1 people_with_bunny_ears_medium_light_skin_tone_light_skin_tone
+	👯🏼 2 people_with_bunny_ears_tone2 people_with_bunny_ears_medium_light_skin_tone
+	🧑🏼‍🐰‍🧑🏽 2.3 people_with_bunny_ears_tone2_tone3 people_with_bunny_ears_medium_light_skin_tone_medium_skin_tone
+	🧑🏼‍🐰‍🧑🏾 2.4 people_with_bunny_ears_tone2_tone4 people_with_bunny_ears_medium_light_skin_tone_medium_dark_skin_tone
+	🧑🏼‍🐰‍🧑🏿 2.5 people_with_bunny_ears_tone2_tone5 people_with_bunny_ears_medium_light_skin_tone_dark_skin_tone
+	🧑🏽‍🐰‍🧑🏻 3.1 people_with_bunny_ears_tone3_tone1 people_with_bunny_ears_medium_skin_tone_light_skin_tone
+	🧑🏽‍🐰‍🧑🏼 3.2 people_with_bunny_ears_tone3_tone2 people_with_bunny_ears_medium_skin_tone_medium_light_skin_tone
+	👯🏽 3 people_with_bunny_ears_tone3 people_with_bunny_ears_medium_skin_tone
+	🧑🏽‍🐰‍🧑🏾 3.4 people_with_bunny_ears_tone3_tone4 people_with_bunny_ears_medium_skin_tone_medium_dark_skin_tone
+	🧑🏽‍🐰‍🧑🏿 3.5 people_with_bunny_ears_tone3_tone5 people_with_bunny_ears_medium_skin_tone_dark_skin_tone
+	🧑🏾‍🐰‍🧑🏻 4.1 people_with_bunny_ears_tone4_tone1 people_with_bunny_ears_medium_dark_skin_tone_light_skin_tone
+	🧑🏾‍🐰‍🧑🏼 4.2 people_with_bunny_ears_tone4_tone2 people_with_bunny_ears_medium_dark_skin_tone_medium_light_skin_tone
+	🧑🏾‍🐰‍🧑🏽 4.3 people_with_bunny_ears_tone4_tone3 people_with_bunny_ears_medium_dark_skin_tone_medium_skin_tone
+	👯🏾 4 people_with_bunny_ears_tone4 people_with_bunny_ears_medium_dark_skin_tone
+	🧑🏾‍🐰‍🧑🏿 4.5 people_with_bunny_ears_tone4_tone5 people_with_bunny_ears_medium_dark_skin_tone_dark_skin_tone
+	🧑🏿‍🐰‍🧑🏻 5.1 people_with_bunny_ears_tone5_tone1 people_with_bunny_ears_dark_skin_tone_light_skin_tone
+	🧑🏿‍🐰‍🧑🏼 5.2 people_with_bunny_ears_tone5_tone2 people_with_bunny_ears_dark_skin_tone_medium_light_skin_tone
+	🧑🏿‍🐰‍🧑🏽 5.3 people_with_bunny_ears_tone5_tone3 people_with_bunny_ears_dark_skin_tone_medium_skin_tone
+	🧑🏿‍🐰‍🧑🏾 5.4 people_with_bunny_ears_tone5_tone4 people_with_bunny_ears_dark_skin_tone_medium_dark_skin_tone
+	👯🏿 5 people_with_bunny_ears_tone5 people_with_bunny_ears_dark_skin_tone
 👯‍♀️ women_with_bunny_ears_partying
+	👯🏻‍♀️ 1 women_with_bunny_ears_tone1 women_with_bunny_ears_light_skin_tone
+	👩🏻‍🐰‍👩🏼 1.2 women_with_bunny_ears_tone1_tone2 women_with_bunny_ears_light_skin_tone_medium_light_skin_tone
+	👩🏻‍🐰‍👩🏽 1.3 women_with_bunny_ears_tone1_tone3 women_with_bunny_ears_light_skin_tone_medium_skin_tone
+	👩🏻‍🐰‍👩🏾 1.4 women_with_bunny_ears_tone1_tone4 women_with_bunny_ears_light_skin_tone_medium_dark_skin_tone
+	👩🏻‍🐰‍👩🏿 1.5 women_with_bunny_ears_tone1_tone5 women_with_bunny_ears_light_skin_tone_dark_skin_tone
+	👩🏼‍🐰‍👩🏻 2.1 women_with_bunny_ears_tone2_tone1 women_with_bunny_ears_medium_light_skin_tone_light_skin_tone
+	👯🏼‍♀️ 2 women_with_bunny_ears_tone2 women_with_bunny_ears_medium_light_skin_tone
+	👩🏼‍🐰‍👩🏽 2.3 women_with_bunny_ears_tone2_tone3 women_with_bunny_ears_medium_light_skin_tone_medium_skin_tone
+	👩🏼‍🐰‍👩🏾 2.4 women_with_bunny_ears_tone2_tone4 women_with_bunny_ears_medium_light_skin_tone_medium_dark_skin_tone
+	👩🏼‍🐰‍👩🏿 2.5 women_with_bunny_ears_tone2_tone5 women_with_bunny_ears_medium_light_skin_tone_dark_skin_tone
+	👩🏽‍🐰‍👩🏻 3.1 women_with_bunny_ears_tone3_tone1 women_with_bunny_ears_medium_skin_tone_light_skin_tone
+	👩🏽‍🐰‍👩🏼 3.2 women_with_bunny_ears_tone3_tone2 women_with_bunny_ears_medium_skin_tone_medium_light_skin_tone
+	👯🏽‍♀️ 3 women_with_bunny_ears_tone3 women_with_bunny_ears_medium_skin_tone
+	👩🏽‍🐰‍👩🏾 3.4 women_with_bunny_ears_tone3_tone4 women_with_bunny_ears_medium_skin_tone_medium_dark_skin_tone
+	👩🏽‍🐰‍👩🏿 3.5 women_with_bunny_ears_tone3_tone5 women_with_bunny_ears_medium_skin_tone_dark_skin_tone
+	👩🏾‍🐰‍👩🏻 4.1 women_with_bunny_ears_tone4_tone1 women_with_bunny_ears_medium_dark_skin_tone_light_skin_tone
+	👩🏾‍🐰‍👩🏼 4.2 women_with_bunny_ears_tone4_tone2 women_with_bunny_ears_medium_dark_skin_tone_medium_light_skin_tone
+	👩🏾‍🐰‍👩🏽 4.3 women_with_bunny_ears_tone4_tone3 women_with_bunny_ears_medium_dark_skin_tone_medium_skin_tone
+	👯🏾‍♀️ 4 women_with_bunny_ears_tone4 women_with_bunny_ears_medium_dark_skin_tone
+	👩🏾‍🐰‍👩🏿 4.5 women_with_bunny_ears_tone4_tone5 women_with_bunny_ears_medium_dark_skin_tone_dark_skin_tone
+	👩🏿‍🐰‍👩🏻 5.1 women_with_bunny_ears_tone5_tone1 women_with_bunny_ears_dark_skin_tone_light_skin_tone
+	👩🏿‍🐰‍👩🏼 5.2 women_with_bunny_ears_tone5_tone2 women_with_bunny_ears_dark_skin_tone_medium_light_skin_tone
+	👩🏿‍🐰‍👩🏽 5.3 women_with_bunny_ears_tone5_tone3 women_with_bunny_ears_dark_skin_tone_medium_skin_tone
+	👩🏿‍🐰‍👩🏾 5.4 women_with_bunny_ears_tone5_tone4 women_with_bunny_ears_dark_skin_tone_medium_dark_skin_tone
+	👯🏿‍♀️ 5 women_with_bunny_ears_tone5 women_with_bunny_ears_dark_skin_tone
 👯‍♂️ men_with_bunny_ears_partying
+	👯🏻‍♂️ 1 men_with_bunny_ears_tone1 men_with_bunny_ears_light_skin_tone
+	👨🏻‍🐰‍👨🏼 1.2 men_with_bunny_ears_tone1_tone2 men_with_bunny_ears_light_skin_tone_medium_light_skin_tone
+	👨🏻‍🐰‍👨🏽 1.3 men_with_bunny_ears_tone1_tone3 men_with_bunny_ears_light_skin_tone_medium_skin_tone
+	👨🏻‍🐰‍👨🏾 1.4 men_with_bunny_ears_tone1_tone4 men_with_bunny_ears_light_skin_tone_medium_dark_skin_tone
+	👨🏻‍🐰‍👨🏿 1.5 men_with_bunny_ears_tone1_tone5 men_with_bunny_ears_light_skin_tone_dark_skin_tone
+	👨🏼‍🐰‍👨🏻 2.1 men_with_bunny_ears_tone2_tone1 men_with_bunny_ears_medium_light_skin_tone_light_skin_tone
+	👯🏼‍♂️ 2 men_with_bunny_ears_tone2 men_with_bunny_ears_medium_light_skin_tone
+	👨🏼‍🐰‍👨🏽 2.3 men_with_bunny_ears_tone2_tone3 men_with_bunny_ears_medium_light_skin_tone_medium_skin_tone
+	👨🏼‍🐰‍👨🏾 2.4 men_with_bunny_ears_tone2_tone4 men_with_bunny_ears_medium_light_skin_tone_medium_dark_skin_tone
+	👨🏼‍🐰‍👨🏿 2.5 men_with_bunny_ears_tone2_tone5 men_with_bunny_ears_medium_light_skin_tone_dark_skin_tone
+	👨🏽‍🐰‍👨🏻 3.1 men_with_bunny_ears_tone3_tone1 men_with_bunny_ears_medium_skin_tone_light_skin_tone
+	👨🏽‍🐰‍👨🏼 3.2 men_with_bunny_ears_tone3_tone2 men_with_bunny_ears_medium_skin_tone_medium_light_skin_tone
+	👯🏽‍♂️ 3 men_with_bunny_ears_tone3 men_with_bunny_ears_medium_skin_tone
+	👨🏽‍🐰‍👨🏾 3.4 men_with_bunny_ears_tone3_tone4 men_with_bunny_ears_medium_skin_tone_medium_dark_skin_tone
+	👨🏽‍🐰‍👨🏿 3.5 men_with_bunny_ears_tone3_tone5 men_with_bunny_ears_medium_skin_tone_dark_skin_tone
+	👨🏾‍🐰‍👨🏻 4.1 men_with_bunny_ears_tone4_tone1 men_with_bunny_ears_medium_dark_skin_tone_light_skin_tone
+	👨🏾‍🐰‍👨🏼 4.2 men_with_bunny_ears_tone4_tone2 men_with_bunny_ears_medium_dark_skin_tone_medium_light_skin_tone
+	👨🏾‍🐰‍👨🏽 4.3 men_with_bunny_ears_tone4_tone3 men_with_bunny_ears_medium_dark_skin_tone_medium_skin_tone
+	👯🏾‍♂️ 4 men_with_bunny_ears_tone4 men_with_bunny_ears_medium_dark_skin_tone
+	👨🏾‍🐰‍👨🏿 4.5 men_with_bunny_ears_tone4_tone5 men_with_bunny_ears_medium_dark_skin_tone_dark_skin_tone
+	👨🏿‍🐰‍👨🏻 5.1 men_with_bunny_ears_tone5_tone1 men_with_bunny_ears_dark_skin_tone_light_skin_tone
+	👨🏿‍🐰‍👨🏼 5.2 men_with_bunny_ears_tone5_tone2 men_with_bunny_ears_dark_skin_tone_medium_light_skin_tone
+	👨🏿‍🐰‍👨🏽 5.3 men_with_bunny_ears_tone5_tone3 men_with_bunny_ears_dark_skin_tone_medium_skin_tone
+	👨🏿‍🐰‍👨🏾 5.4 men_with_bunny_ears_tone5_tone4 men_with_bunny_ears_dark_skin_tone_medium_dark_skin_tone
+	👯🏿‍♂️ 5 men_with_bunny_ears_tone5 men_with_bunny_ears_dark_skin_tone
 🕴️ levitate man_in_business_suit_levitating
 	🕴🏻 1 levitate_tone1 man_in_business_suit_levitating_tone1 man_in_business_suit_levitating_light_skin_tone
 	🕴🏼 2 levitate_tone2 man_in_business_suit_levitating_tone2 man_in_business_suit_levitating_medium_light_skin_tone
@@ -2226,6 +2308,7 @@
 🐬 dolphin
 🐳 whale
 🐋 whale2
+🫍 orca
 🦈 shark
 🦭 seal
 🐊 crocodile
@@ -2234,6 +2317,7 @@
 🦓 zebra
 🦍 gorilla
 🦧 orangutan
+🫈 hairy_creature
 🦣 mammoth
 🐘 elephant
 🦛 hippopotamus
@@ -2309,6 +2393,7 @@
 🐚 shell spiral_shell
 🪸 coral
 🪨 rock
+🛘 landslide
 🌾 ear_of_rice sheaf_of_rice
 💐 bouquet
 🌷 tulip
@@ -2346,6 +2431,7 @@
 ☄️ comet
 💥 boom collision
 🔥 fire flame
+🫯 fight_cloud
 🌪️ cloud_tornado cloud_with_tornado tornado
 🌈 rainbow
 ☀️ sunny sun
@@ -2563,8 +2649,83 @@
 	🏋🏾‍♂️ 4 man_lifting_weights_tone4 man_lifting_weights_medium_dark_skin_tone
 	🏋🏿‍♂️ 5 man_lifting_weights_tone5 man_lifting_weights_dark_skin_tone
 🤼 people_wrestling wrestlers wrestling
+	🤼🏻 1 people_wrestling_tone1 people_wrestling_light_skin_tone
+	🧑🏻‍🫯‍🧑🏼 1.2 people_wrestling_tone1_tone2 people_wrestling_light_skin_tone_medium_light_skin_tone
+	🧑🏻‍🫯‍🧑🏽 1.3 people_wrestling_tone1_tone3 people_wrestling_light_skin_tone_medium_skin_tone
+	🧑🏻‍🫯‍🧑🏾 1.4 people_wrestling_tone1_tone4 people_wrestling_light_skin_tone_medium_dark_skin_tone
+	🧑🏻‍🫯‍🧑🏿 1.5 people_wrestling_tone1_tone5 people_wrestling_light_skin_tone_dark_skin_tone
+	🧑🏼‍🫯‍🧑🏻 2.1 people_wrestling_tone2_tone1 people_wrestling_medium_light_skin_tone_light_skin_tone
+	🤼🏼 2 people_wrestling_tone2 people_wrestling_medium_light_skin_tone
+	🧑🏼‍🫯‍🧑🏽 2.3 people_wrestling_tone2_tone3 people_wrestling_medium_light_skin_tone_medium_skin_tone
+	🧑🏼‍🫯‍🧑🏾 2.4 people_wrestling_tone2_tone4 people_wrestling_medium_light_skin_tone_medium_dark_skin_tone
+	🧑🏼‍🫯‍🧑🏿 2.5 people_wrestling_tone2_tone5 people_wrestling_medium_light_skin_tone_dark_skin_tone
+	🧑🏽‍🫯‍🧑🏻 3.1 people_wrestling_tone3_tone1 people_wrestling_medium_skin_tone_light_skin_tone
+	🧑🏽‍🫯‍🧑🏼 3.2 people_wrestling_tone3_tone2 people_wrestling_medium_skin_tone_medium_light_skin_tone
+	🤼🏽 3 people_wrestling_tone3 people_wrestling_medium_skin_tone
+	🧑🏽‍🫯‍🧑🏾 3.4 people_wrestling_tone3_tone4 people_wrestling_medium_skin_tone_medium_dark_skin_tone
+	🧑🏽‍🫯‍🧑🏿 3.5 people_wrestling_tone3_tone5 people_wrestling_medium_skin_tone_dark_skin_tone
+	🧑🏾‍🫯‍🧑🏻 4.1 people_wrestling_tone4_tone1 people_wrestling_medium_dark_skin_tone_light_skin_tone
+	🧑🏾‍🫯‍🧑🏼 4.2 people_wrestling_tone4_tone2 people_wrestling_medium_dark_skin_tone_medium_light_skin_tone
+	🧑🏾‍🫯‍🧑🏽 4.3 people_wrestling_tone4_tone3 people_wrestling_medium_dark_skin_tone_medium_skin_tone
+	🤼🏾 4 people_wrestling_tone4 people_wrestling_medium_dark_skin_tone
+	🧑🏾‍🫯‍🧑🏿 4.5 people_wrestling_tone4_tone5 people_wrestling_medium_dark_skin_tone_dark_skin_tone
+	🧑🏿‍🫯‍🧑🏻 5.1 people_wrestling_tone5_tone1 people_wrestling_dark_skin_tone_light_skin_tone
+	🧑🏿‍🫯‍🧑🏼 5.2 people_wrestling_tone5_tone2 people_wrestling_dark_skin_tone_medium_light_skin_tone
+	🧑🏿‍🫯‍🧑🏽 5.3 people_wrestling_tone5_tone3 people_wrestling_dark_skin_tone_medium_skin_tone
+	🧑🏿‍🫯‍🧑🏾 5.4 people_wrestling_tone5_tone4 people_wrestling_dark_skin_tone_medium_dark_skin_tone
+	🤼🏿 5 people_wrestling_tone5 people_wrestling_dark_skin_tone
 🤼‍♀️ women_wrestling
+	🤼🏻‍♀️ 1 women_wrestling_tone1 women_wrestling_light_skin_tone
+	👩🏻‍🫯‍👩🏼 1.2 women_wrestling_tone1_tone2 women_wrestling_light_skin_tone_medium_light_skin_tone
+	👩🏻‍🫯‍👩🏽 1.3 women_wrestling_tone1_tone3 women_wrestling_light_skin_tone_medium_skin_tone
+	👩🏻‍🫯‍👩🏾 1.4 women_wrestling_tone1_tone4 women_wrestling_light_skin_tone_medium_dark_skin_tone
+	👩🏻‍🫯‍👩🏿 1.5 women_wrestling_tone1_tone5 women_wrestling_light_skin_tone_dark_skin_tone
+	👩🏼‍🫯‍👩🏻 2.1 women_wrestling_tone2_tone1 women_wrestling_medium_light_skin_tone_light_skin_tone
+	🤼🏼‍♀️ 2 women_wrestling_tone2 women_wrestling_medium_light_skin_tone
+	👩🏼‍🫯‍👩🏽 2.3 women_wrestling_tone2_tone3 women_wrestling_medium_light_skin_tone_medium_skin_tone
+	👩🏼‍🫯‍👩🏾 2.4 women_wrestling_tone2_tone4 women_wrestling_medium_light_skin_tone_medium_dark_skin_tone
+	👩🏼‍🫯‍👩🏿 2.5 women_wrestling_tone2_tone5 women_wrestling_medium_light_skin_tone_dark_skin_tone
+	👩🏽‍🫯‍👩🏻 3.1 women_wrestling_tone3_tone1 women_wrestling_medium_skin_tone_light_skin_tone
+	👩🏽‍🫯‍👩🏼 3.2 women_wrestling_tone3_tone2 women_wrestling_medium_skin_tone_medium_light_skin_tone
+	🤼🏽‍♀️ 3 women_wrestling_tone3 women_wrestling_medium_skin_tone
+	👩🏽‍🫯‍👩🏾 3.4 women_wrestling_tone3_tone4 women_wrestling_medium_skin_tone_medium_dark_skin_tone
+	👩🏽‍🫯‍👩🏿 3.5 women_wrestling_tone3_tone5 women_wrestling_medium_skin_tone_dark_skin_tone
+	👩🏾‍🫯‍👩🏻 4.1 women_wrestling_tone4_tone1 women_wrestling_medium_dark_skin_tone_light_skin_tone
+	👩🏾‍🫯‍👩🏼 4.2 women_wrestling_tone4_tone2 women_wrestling_medium_dark_skin_tone_medium_light_skin_tone
+	👩🏾‍🫯‍👩🏽 4.3 women_wrestling_tone4_tone3 women_wrestling_medium_dark_skin_tone_medium_skin_tone
+	🤼🏾‍♀️ 4 women_wrestling_tone4 women_wrestling_medium_dark_skin_tone
+	👩🏾‍🫯‍👩🏿 4.5 women_wrestling_tone4_tone5 women_wrestling_medium_dark_skin_tone_dark_skin_tone
+	👩🏿‍🫯‍👩🏻 5.1 women_wrestling_tone5_tone1 women_wrestling_dark_skin_tone_light_skin_tone
+	👩🏿‍🫯‍👩🏼 5.2 women_wrestling_tone5_tone2 women_wrestling_dark_skin_tone_medium_light_skin_tone
+	👩🏿‍🫯‍👩🏽 5.3 women_wrestling_tone5_tone3 women_wrestling_dark_skin_tone_medium_skin_tone
+	👩🏿‍🫯‍👩🏾 5.4 women_wrestling_tone5_tone4 women_wrestling_dark_skin_tone_medium_dark_skin_tone
+	🤼🏿‍♀️ 5 women_wrestling_tone5 women_wrestling_dark_skin_tone
 🤼‍♂️ men_wrestling
+	🤼🏻‍♂️ 1 men_wrestling_tone1 men_wrestling_light_skin_tone
+	👨🏻‍🫯‍👨🏼 1.2 men_wrestling_tone1_tone2 men_wrestling_light_skin_tone_medium_light_skin_tone
+	👨🏻‍🫯‍👨🏽 1.3 men_wrestling_tone1_tone3 men_wrestling_light_skin_tone_medium_skin_tone
+	👨🏻‍🫯‍👨🏾 1.4 men_wrestling_tone1_tone4 men_wrestling_light_skin_tone_medium_dark_skin_tone
+	👨🏻‍🫯‍👨🏿 1.5 men_wrestling_tone1_tone5 men_wrestling_light_skin_tone_dark_skin_tone
+	👨🏼‍🫯‍👨🏻 2.1 men_wrestling_tone2_tone1 men_wrestling_medium_light_skin_tone_light_skin_tone
+	🤼🏼‍♂️ 2 men_wrestling_tone2 men_wrestling_medium_light_skin_tone
+	👨🏼‍🫯‍👨🏽 2.3 men_wrestling_tone2_tone3 men_wrestling_medium_light_skin_tone_medium_skin_tone
+	👨🏼‍🫯‍👨🏾 2.4 men_wrestling_tone2_tone4 men_wrestling_medium_light_skin_tone_medium_dark_skin_tone
+	👨🏼‍🫯‍👨🏿 2.5 men_wrestling_tone2_tone5 men_wrestling_medium_light_skin_tone_dark_skin_tone
+	👨🏽‍🫯‍👨🏻 3.1 men_wrestling_tone3_tone1 men_wrestling_medium_skin_tone_light_skin_tone
+	👨🏽‍🫯‍👨🏼 3.2 men_wrestling_tone3_tone2 men_wrestling_medium_skin_tone_medium_light_skin_tone
+	🤼🏽‍♂️ 3 men_wrestling_tone3 men_wrestling_medium_skin_tone
+	👨🏽‍🫯‍👨🏾 3.4 men_wrestling_tone3_tone4 men_wrestling_medium_skin_tone_medium_dark_skin_tone
+	👨🏽‍🫯‍👨🏿 3.5 men_wrestling_tone3_tone5 men_wrestling_medium_skin_tone_dark_skin_tone
+	👨🏾‍🫯‍👨🏻 4.1 men_wrestling_tone4_tone1 men_wrestling_medium_dark_skin_tone_light_skin_tone
+	👨🏾‍🫯‍👨🏼 4.2 men_wrestling_tone4_tone2 men_wrestling_medium_dark_skin_tone_medium_light_skin_tone
+	👨🏾‍🫯‍👨🏽 4.3 men_wrestling_tone4_tone3 men_wrestling_medium_dark_skin_tone_medium_skin_tone
+	🤼🏾‍♂️ 4 men_wrestling_tone4 men_wrestling_medium_dark_skin_tone
+	👨🏾‍🫯‍👨🏿 4.5 men_wrestling_tone4_tone5 men_wrestling_medium_dark_skin_tone_dark_skin_tone
+	👨🏿‍🫯‍👨🏻 5.1 men_wrestling_tone5_tone1 men_wrestling_dark_skin_tone_light_skin_tone
+	👨🏿‍🫯‍👨🏼 5.2 men_wrestling_tone5_tone2 men_wrestling_dark_skin_tone_medium_light_skin_tone
+	👨🏿‍🫯‍👨🏽 5.3 men_wrestling_tone5_tone3 men_wrestling_dark_skin_tone_medium_skin_tone
+	👨🏿‍🫯‍👨🏾 5.4 men_wrestling_tone5_tone4 men_wrestling_dark_skin_tone_medium_dark_skin_tone
+	🤼🏿‍♂️ 5 men_wrestling_tone5 men_wrestling_dark_skin_tone
 🤸 person_doing_cartwheel cartwheel
 	🤸🏻 1 person_doing_cartwheel_tone1 cartwheel_tone1
 	🤸🏼 2 person_doing_cartwheel_tone2 cartwheel_tone2
@@ -2831,6 +2992,7 @@
 🪘 long_drum
 🎷 saxophone
 🎺 trumpet
+🪊 trombone
 🪗 accordion
 🎸 guitar
 🪕 banjo
@@ -3035,6 +3197,7 @@
 💳 credit_card
 🪪 identification_card
 💎 gem gem_stone
+🪎 treasure_chest
 ⚖️ scales balance_scale
 🪜 ladder
 🧰 toolbox
@@ -3739,7 +3902,7 @@
 🇼🇸 flag_ws
 🇸🇲 flag_sm
 🇸🇹 flag_st
-🇨🇶 flag_sark
+🇨🇶 flag_cq flag_sark
 🇸🇦 flag_sa
 🇸🇳 flag_sn
 🇷🇸 flag_rs
