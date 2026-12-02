@@ -89,8 +89,18 @@ That number is the build Neucord was last checked against, so it moves once a
 week's changes are handled: `cli.mjs raise-build` raises it.
 
 A pull request that copies a rule deciding traffic adds what watches it in
-the same change: a method, store, module, gate or definition here. What no
-JavaScript in the web build shows is checked by hand, when it changes:
+the same change: a method, store, module, gate or definition here. A gate's
+strings come from `cli.mjs gate <decomp> <module>`, given the line, name or
+a string of the function in the decomp: it picks the rarest names and string
+literals in it until they find that function, or its twins, and refuses
+when nothing sets it apart. A pull request touching this directory has its
+gates checked against the client as it is (`check-gates.sh`): one that
+finds nothing, more than five functions or more than 40 000 characters
+fails it, and what each changed gate finds is listed for review. Whether
+it is the right function is for the reviewer.
+
+What no JavaScript in the web build shows is checked by hand, when it
+changes:
 
 - The type a message's attachment names (`original_content_type`), which
   comes from Chromium's own table before the system's (`BROWSER_TYPES`):

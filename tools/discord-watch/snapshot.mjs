@@ -8,7 +8,7 @@
 
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parse, walk, isFunction, keyName, modulesOf } from "./js.mjs";
+import { parse, walk, isFunction, keyName, modulesOf, holds } from "./js.mjs";
 import { emojiData, emojiTable, tableHash } from "./emoji-table.mjs";
 
 const WATCH = JSON.parse(await readFile(new URL("./watch.json", import.meta.url), "utf8"));
@@ -333,15 +333,6 @@ function normalized(source, fn, { module = false, require: outer, build } = {}) 
   }
   text += source.slice(at, fn.end);
   return text.replace(/\s*([^\w\s$])\s*/g, "$1").replace(/\s+/g, " ");
-}
-
-/** Whether code holds an anchor as a whole token: a name not inside a
- * longer one, or a string literal exactly. A substring would also find
- * `https://cdn.discordapp.com` in every asset link. */
-function holds(code, anchor) {
-  if (/^[A-Za-z_$][\w$]*$/.test(anchor))
-    return new RegExp(`(?<![\\w$])${anchor.replace(/\$/g, "\\$")}(?![\\w$])`).test(code);
-  return code.includes(`"${anchor}"`) || code.includes(`'${anchor}'`);
 }
 
 /** A constant's value: a literal, or an array or `new Set([…])` of them

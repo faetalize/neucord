@@ -13,6 +13,7 @@ import { snapshot } from "./snapshot.mjs";
 import { compare, report, unmatched } from "./diff.mjs";
 import { neucordUses } from "./uses.mjs";
 import { unpack } from "./unpack.mjs";
+import { gateProblems, pickGate } from "./gate.mjs";
 
 const USAGE = `usage:
   cli.mjs fetch <dir> [--channel stable|ptb|canary]   download a build
@@ -21,11 +22,16 @@ const USAGE = `usage:
                                                        print {"affects", "other"} counts
   cli.mjs unpack <dir> <out>                           one formatted file per module
   cli.mjs update <decomp> [--channel …] [--force]      fetch, unpack and commit into a git repo
+  cli.mjs gate <decomp> <module> [--line N | --function <name> | --containing <text>]
+                                                       the strings for a gate on that function (else the module)
+  cli.mjs check-gates <snapshot.json> [--base <watch.json>]
+                                                       fail on a gate that finds nothing or too much
   cli.mjs raise-build [<decomp>|<build>] [--repo …]    after a week's changes are handled: raise the build
                                                        Neucord names to Discord
                                                        (the decomp's build when no number is given)`;
 
 const log = (message) => console.error(message);
+const WATCH_NOW = JSON.parse(await readFile(new URL("./watch.json", import.meta.url), "utf8"));
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
@@ -34,6 +40,10 @@ const { positionals, values } = parseArgs({
     repo: { type: "string", default: resolve(import.meta.dirname, "../..") },
     report: { type: "string" },
     force: { type: "boolean", default: false },
+    line: { type: "string" },
+    function: { type: "string" },
+    containing: { type: "string" },
+    base: { type: "string" },
   },
 });
 const [command, ...args] = positionals;
@@ -108,6 +118,45 @@ switch (command) {
     git("add", "-A");
     if (git("status", "--porcelain").trim()) git("commit", "-q", "-m", `${values.channel} build ${build}`);
     log(`${decomp} is at ${values.channel} build ${build}`);
+    break;
+  }
+  case "gate": {
+    const [decomp, module] = args;
+    if (!decomp || !module)
+      throw new Error("usage: cli.mjs gate <decomp> <module> [--line N | --function <name> | --containing <text>]");
+    const seed = { line: values.line && Number(values.line), name: values.function, text: values.containing };
+    try {
+      const gate = await pickGate(resolve(decomp), module, seed, log);
+      log(`for the function at ${gate.function.module}:${gate.function.line}, they find:`);
+      for (const f of gate.found) log(`  ${f.module}:${f.line}, ${f.size} characters`);
+      console.log(JSON.stringify(gate.strings));
+    } catch (error) {
+      log(`no strings single it out: ${error.message}`);
+      for (const f of (error.found ?? []).slice(0, 10)) log(`  ${f.module}:${f.line}, ${f.size} characters`);
+      if (error.found?.length > 10) log(`  … and ${error.found.length - 10} more`);
+      process.exit(1);
+    }
+    break;
+  }
+  case "check-gates": {
+    const snap = JSON.parse(await readFile(args[0], "utf8"));
+    // What each gate added or changed by this change finds, for review.
+    if (values.base) {
+      const base = JSON.parse(await readFile(values.base, "utf8"));
+      for (const kind of ["functions", "definitions"]) {
+        for (const [name, strings] of Object.entries(WATCH_NOW[kind] ?? {})) {
+          if (JSON.stringify(base[kind]?.[name]) === JSON.stringify(strings)) continue;
+          const found = snap[kind]?.[name] ?? [];
+          console.log(`${name}: ${found.length} function(s)`);
+          for (const text of found.slice(0, 5)) console.log(`  ${text.length > 300 ? `${text.slice(0, 300)}…` : text}`);
+          if (found.length > 5) console.log(`  … and ${found.length - 5} more`);
+        }
+      }
+    }
+    const problems = gateProblems(snap);
+    for (const problem of problems) console.log(`::error::${problem}`);
+    if (problems.length > 0) process.exit(1);
+    log("every gate and definition finds its code");
     break;
   }
   case "raise-build": {

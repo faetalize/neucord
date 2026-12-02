@@ -1,0 +1,34 @@
+name: Discord watch gates
+
+# Check the gates in watch.json against the client as it is, so one that
+# finds nothing, or too much, fails the pull request that adds it.
+on:
+  pull_request:
+    paths:
+      - tools/discord-watch/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-watch-gates-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: Check the gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/discord-watch/package-lock.json
+      - name: Install
+        run: npm ci --omit=dev
+        working-directory: tools/discord-watch
+      - name: Check
+        run: tools/discord-watch/check-gates.sh
+        env:
+          BASE_REF: ${{ github.base_ref }}

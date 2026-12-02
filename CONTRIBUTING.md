@@ -95,7 +95,8 @@ it for five things:
   weekly check notices when Discord changes it. Only traffic is watched:
   what Neucord sends, when, and where the client sends nothing, never how
   Neucord draws things. A rule in an unnamed function is a gate, a
-  `functions` entry in `tools/discord-watch/watch.json`.
+  `functions` entry in `tools/discord-watch/watch.json`, whose strings
+  `cli.mjs gate` picks.
   Important: the existence of gates is not an invitation to bloat
   watch.json everytime needlessly. Only add a gate if it decides traffic.
   LLMs tend to be trigger happy and always find a reason to add something to
