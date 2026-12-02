@@ -1375,12 +1375,14 @@ mod tests {
         assert_eq!(glyph("+1::skin-tone-5"), Some("👍🏿"));
         assert_eq!(glyph("handshake_light_skin_tone_dark_skin_tone"), Some("🫱🏻‍🫲🏿"));
         assert_eq!(glyph("skin-tone-3"), Some("🏽"));
+        // Unicode 17's, which the client named in 683143.
+        assert_eq!(glyph("distorted_face"), Some("🫪"));
         assert!(unicode_in(Category::Flags).any(|e| e.glyph == "🏁"));
         assert!(Category::ALL.iter().all(|&c| unicode_in(c).next().is_some()));
         // Variants and swatches are no picker emoji.
         assert!(Category::ALL.iter().flat_map(|&c| unicode_in(c)).all(|e| e.category.is_some() && !e.names.is_empty()));
         assert!(unicode_in(Category::People).all(|e| e.glyph != "👍🏼"));
-        assert_eq!(catalog().emoji.iter().map(|e| e.names.len()).sum::<usize>(), 5957, "the client's names, all kept");
+        assert_eq!(catalog().emoji.iter().map(|e| e.names.len()).sum::<usize>(), 6276, "the client's names, all kept");
     }
 
     #[test]
