@@ -5,6 +5,11 @@ notice. The official client is the only reference that stays current, so
 this follows it: a weekly workflow snapshots the client and opens an issue
 when anything Neucord uses changed.
 
+It watches traffic, nothing else: what Discord receives from Neucord should
+be what it would receive from its own client, or the account stands out
+(#51). So the requests, when the client sends them, and where it sends
+nothing. How Neucord draws things is its own.
+
 The client is the web build at discord.com/app; the desktop apps load that
 same build, so their downloads hold none of it. Every chunk is found through
 webpack's chunk map, parsed with acorn and never run.
@@ -14,6 +19,12 @@ names so two builds differ only where Discord changed something:
 
 - REST endpoint paths, and for every request the client makes, the body,
   query and header fields it sends.
+- The function around each of the client's calls to an endpoint, reduced
+  the same way as the methods below: when and whether the client sends it.
+  For the endpoints Neucord calls, a change there is in the report; it is
+  usually a refactor, which needs a look and no more. Over the three weekly
+  builds from 668923 to 681930, the functions around the client's 118 calls
+  to the 57 endpoints Neucord uses didn't change once.
 - The API version the client speaks, from its page's `API_VERSION`. Neucord
   speaks the same one, since any other sets every request apart (#73).
 - The headers its HTTP layer adds to every request, by name. Neucord sends
@@ -37,6 +48,14 @@ names so two builds differ only where Discord changed something:
   reduced the same way: the code that builds Neucord's properties, its
   heartbeat session, the channel hiding and the image rules sit in no
   function of their own.
+- The gates in `watch.json`'s `functions`: rules away from any call that
+  decide whether the client sends at all (who may post, what it offers,
+  when a list asks again). Each is the smallest function holding all of its
+  strings as whole tokens, and a rule defined by a call of its own, such as
+  a settings row, is in `definitions` the same way. Strings that find
+  nothing are in the report, so a gate never goes quiet. The values a kept
+  function reads, its module's own or another's export, go with it: a limit
+  often lives apart from the code using it.
 - The modules of the stores named in `watch.json`, reduced the same way. A
   store names itself (`static displayName`), the functions holding its
   rules don't: `GuildVerificationStore` decides where the client shows a
@@ -55,9 +74,9 @@ names so two builds differ only where Discord changed something:
 - Every experiment the client defines, with what each variant configures.
   Discord decides per account and per server which variant applies, so a
   rule Neucord copies can differ between accounts once the code behind it
-  reads one: the snapshot keeps which experiments the watched methods and
-  stores, and the modules MANUAL.md names, read. Experiments coming and
-  going show features before they ship, and when they reach everyone.
+  reads one: the snapshot keeps which experiments the watched code reads.
+  Experiments coming and going show features before they ship, and when
+  they reach everyone.
 
 What Neucord uses is read from `crates/discord`: the endpoint table in
 `endpoints.rs`, which every REST request goes through, the event names
@@ -67,11 +86,17 @@ Discord in `identity.rs`, and the experiments named in `crates/discord`. Only
 
 A report says which build Neucord names next to the one the client is at.
 That number is the build Neucord was last checked against, so it moves once a
-week's changes are handled: `cli.mjs raise-build` raises it, and the line in
-MANUAL.md, together.
+week's changes are handled: `cli.mjs raise-build` raises it.
 
-What can't be snapshotted is in [MANUAL.md](MANUAL.md): another weekly
-workflow opens an issue to check it by hand.
+A pull request that copies a rule deciding traffic adds what watches it in
+the same change: a method, store, module, gate or definition here. What no
+JavaScript in the web build shows is checked by hand, when it changes:
+
+- The type a message's attachment names (`original_content_type`), which
+  comes from Chromium's own table before the system's (`BROWSER_TYPES`):
+  when Chromium's major version moves.
+- The voice message recording, which is the desktop app's native
+  recorder's: when the desktop app updates.
 
 Snapshots live on the `discord-snapshots` branch, one commit per build, so
 its history is the history of the client. An issue links the full diff.

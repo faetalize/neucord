@@ -92,14 +92,14 @@ it for five things:
 - **Drift.** If Neucord comes to rely on something new in the official
   client (a field, an enum value, a rule such as which channels take
   messages), extend `tools/discord-watch` in the same pull request, so the
-  weekly check notices when Discord changes it. If it can't be snapshotted,
-  such as a rule in an unnamed function, add it to
-  `tools/discord-watch/MANUAL.md`, which gets checked by hand every week.
-  Important: the existence of MANUAL.md is not an invitation to bloat it 
-  everytime needlessly. Only add an entry in MANUAL.md if it is necessary.
+  weekly check notices when Discord changes it. Only traffic is watched:
+  what Neucord sends, when, and where the client sends nothing, never how
+  Neucord draws things. A rule in an unnamed function is a gate, a
+  `functions` entry in `tools/discord-watch/watch.json`.
+  Important: the existence of gates is not an invitation to bloat
+  watch.json everytime needlessly. Only add a gate if it decides traffic.
   LLMs tend to be trigger happy and always find a reason to add something to
-  a file. Make sure any addition to MANUAL.md has to fight for its right to
-  exist.
+  a file. Make sure any addition has to fight for its right to exist.
 - **Identity.** Anything that changes what Neucord says about itself (the
   properties, a header, a field of IDENTIFY, a gateway op tied to who the
   client is) updates [IDENTITY.md](IDENTITY.md) in the same pull request.

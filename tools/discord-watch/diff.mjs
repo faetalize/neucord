@@ -41,6 +41,16 @@ function listChange(before = [], after = []) {
     .join("; ");
 }
 
+// A function as it was or is, shortened: the snapshot diff has it whole.
+const quoted = (text) => code(text.length > 2000 ? `${text.slice(0, 2000)}…` : text);
+
+/** What changed among the functions kept for a call or a rule. */
+function functionsChange(before = [], after = []) {
+  const gone = before.filter((t) => !after.includes(t));
+  const added = after.filter((t) => !before.includes(t));
+  return [...gone.map((t) => `\n  - was: ${quoted(t)}`), ...added.map((t) => `\n  - now: ${quoted(t)}`)].join("");
+}
+
 function capped(lines) {
   return lines.length <= MAX_LINES ? lines : [...lines.slice(0, MAX_LINES), `- … and ${lines.length - MAX_LINES} more`];
 }
@@ -53,6 +63,8 @@ export function unmatched(cur, uses) {
 
 export function compare(old, cur, uses) {
   const affects = [];
+  // The requests Neucord makes, by the client's name for them.
+  const used = new Set();
 
   for (const { method, path } of uses.rest) {
     const names = new Set([...endpointsFor(old.endpoints, path), ...endpointsFor(cur.endpoints, path)]);
@@ -63,10 +75,23 @@ export function compare(old, cur, uses) {
         affects.push(`- ${label}: path ${before ? code(before) : "(new)"} → ${after ? code(after) : "**removed**"}`);
       }
       const key = `${method} ${name}`;
+      used.add(key);
       if (!same(old.calls[key], cur.calls[key])) {
         affects.push(
           `- ${label}: the client's request changed\n  - was: ${describeCalls(old.calls[key])}\n  - now: ${describeCalls(cur.calls[key])}`,
         );
+      }
+      // When and whether the client sends it: the function around each of
+      // its calls. A refactor shows here too, and needs a look and no more.
+      // Snapshots from before these were recorded have none to compare.
+      const [was, now] = [old.sites?.[key], cur.sites?.[key]];
+      if (old.sites && !same(was, now)) {
+        const change = !was?.length
+          ? "the client now calls it"
+          : !now?.length
+            ? "the client no longer calls it"
+            : "the code around the client's call changed";
+        affects.push(`- ${label}: ${change}${functionsChange(was, now)}`);
       }
     }
   }
@@ -104,6 +129,23 @@ export function compare(old, cur, uses) {
     if (!old.methods || same(before, after) || newlyWatched(before, after) || unwatched(after)) continue;
     const change = after?.length ? "the client's rule changed" : "not found";
     affects.push(`- ${code(name)}: ${change}\n  - was: ${rule(before)}\n  - now: ${rule(after)}`);
+  }
+
+  // The functions in watch.json decide whether the client sends at all,
+  // away from any call: who may post, what it offers, when it asks again.
+  // The definitions in watch.json are the same, for rules defined by a call
+  // of their own.
+  for (const [kind, name] of [
+    ...Object.keys({ ...old.functions, ...cur.functions }).map((n) => ["functions", n]),
+    ...Object.keys({ ...old.definitions, ...cur.definitions }).map((n) => ["definitions", n]),
+  ].sort((a, b) => a[1].localeCompare(b[1]))) {
+    const [before, after] = [old[kind]?.[name], cur[kind]?.[name]];
+    if (!old[kind] || same(before, after) || newlyWatched(before, after) || unwatched(after)) continue;
+    affects.push(
+      after?.length
+        ? `- ${code(name)}: the client's rule changed${functionsChange(before, after)}`
+        : `- ${code(name)}: its strings find nothing in the client any more`,
+    );
   }
 
   // The stores in watch.json hold rules too, spread over a module too long
@@ -177,9 +219,11 @@ export function compare(old, cur, uses) {
 
   // Code holding a rule Neucord copies that starts or stops reading an
   // experiment: the rule may now differ per account. Code the last snapshot
-  // has no entry for was just added to watch.json or MANUAL.md.
+  // has no entry for was just added to watch.json. Requests count only where
+  // Neucord makes them.
   for (const key of old.reached ? Object.keys({ ...old.reached, ...cur.reached }).sort() : []) {
     if (!Object.hasOwn(old.reached, key)) continue;
+    if (key.startsWith("request ") && !used.has(key.slice("request ".length))) continue;
     const change = listChange(old.reached[key], cur.reached?.[key]);
     if (change) affects.push(`- ${code(key)}, which holds a rule Neucord copies, reads experiments: ${change}`);
   }
@@ -221,6 +265,15 @@ export function compare(old, cur, uses) {
     callKeys
       .filter((k) => !same(old.calls[k], cur.calls[k]))
       .map((k) => `- ${code(k)}: ${describeCalls(old.calls[k])} → ${describeCalls(cur.calls[k])}`),
+  );
+  section(
+    "Code around other requests changed",
+    old.sites
+      ? Object.keys({ ...old.sites, ...cur.sites })
+          .sort()
+          .filter((k) => !used.has(k) && !same(old.sites[k], cur.sites?.[k]))
+          .map((k) => `- ${code(k)}`)
+      : [],
   );
   const events = Object.keys({ ...old.gateway, ...cur.gateway }).sort();
   section(
