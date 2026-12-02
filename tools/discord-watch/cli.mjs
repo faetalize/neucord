@@ -22,7 +22,7 @@ const USAGE = `usage:
   cli.mjs unpack <dir> <out>                           one formatted file per module
   cli.mjs update <decomp> [--channel …] [--force]      fetch, unpack and commit into a git repo
   cli.mjs raise-build [<decomp>|<build>] [--repo …]    after a week's changes are handled: raise the build
-                                                       Neucord checked itself against and names to Discord
+                                                       Neucord names to Discord
                                                        (the decomp's build when no number is given)`;
 
 const log = (message) => console.error(message);
@@ -66,6 +66,9 @@ switch (command) {
     }
     for (const [name, values] of Object.entries(cur.constants ?? {})) {
       if (values.length === 0) log(`no constant ${name} in the client`);
+    }
+    for (const [name, found] of Object.entries({ ...cur.functions, ...cur.definitions })) {
+      if (found.length === 0) log(`nothing in the client for ${name}`);
     }
     for (const [name, definitions] of Object.entries(cur.protos ?? {})) {
       if (definitions.length === 0) log(`no protobuf message ${name} in the client`);
@@ -122,7 +125,6 @@ switch (command) {
       await writeFile(path, text.replace(from, to));
     };
     await edit("crates/discord/src/identity.rs", /(CLIENT_BUILD_NUMBER: u32 = )\d+;/, `$1${build};`);
-    await edit("tools/discord-watch/MANUAL.md", /(Last checked against: \w+ )\d+\./, `$1${build}.`);
     log(`Neucord names build ${build} (was ${named})`);
     break;
   }

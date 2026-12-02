@@ -12,8 +12,6 @@ import { parse, walk, isFunction, keyName, modulesOf } from "./js.mjs";
 import { emojiData, emojiTable, tableHash } from "./emoji-table.mjs";
 
 const WATCH = JSON.parse(await readFile(new URL("./watch.json", import.meta.url), "utf8"));
-// The modules MANUAL.md has people check by hand, by id.
-const MANUAL = new Set((await readFile(new URL("./MANUAL.md", import.meta.url), "utf8")).match(/\b\d{4,7}\b/g) ?? []);
 const METHODS = { get: "GET", post: "POST", put: "PUT", patch: "PATCH", del: "DELETE", delete: "DELETE" };
 const CONSTANT = /^[A-Z][A-Z0-9_]*$/;
 const HEADER = /^[A-Za-z][A-Za-z0-9-]*$/;
@@ -269,6 +267,11 @@ function normalized(source, fn, { module = false, require: outer, build } = {}) 
       node.arguments[0].elements.length > 0 &&
       node.arguments[0].elements.every(loadsChunk));
   walk(fn, (n) => {
+    // A module comes with and without the directive, from chunk to chunk.
+    if (n.type === "ExpressionStatement" && n.directive === "use strict") {
+      edits.push({ start: n.start, end: n.end, text: "" });
+      return false;
+    }
     if (loadsChunks(n)) {
       edits.push({ start: n.start, end: n.end, text: "<chunks>" });
       return false;
@@ -330,6 +333,15 @@ function normalized(source, fn, { module = false, require: outer, build } = {}) 
   }
   text += source.slice(at, fn.end);
   return text.replace(/\s*([^\w\s$])\s*/g, "$1").replace(/\s+/g, " ");
+}
+
+/** Whether code holds an anchor as a whole token: a name not inside a
+ * longer one, or a string literal exactly. A substring would also find
+ * `https://cdn.discordapp.com` in every asset link. */
+function holds(code, anchor) {
+  if (/^[A-Za-z_$][\w$]*$/.test(anchor))
+    return new RegExp(`(?<![\\w$])${anchor.replace(/\$/g, "\\$")}(?![\\w$])`).test(code);
+  return code.includes(`"${anchor}"`) || code.includes(`'${anchor}'`);
 }
 
 /** A constant's value: a literal, or an array or `new Set([…])` of them
@@ -543,6 +555,21 @@ function touches(node, bindings) {
   return { experiments: [...experiments], reads: [...reads] };
 }
 
+/** The plain values of the module's own that `fn` reads: limits and
+ * tables kept beside the code, which its normalized text names only as
+ * `<import>`. */
+function valuesRead(fn, bindings) {
+  const found = new Set();
+  walk(fn, (n) => {
+    if (n.type !== "Identifier") return;
+    const init = bindings.locals.get(bindings.declared.get(n));
+    if (!init || isFunction(init) || init.type === "BlockStatement") return;
+    const json = JSON.stringify(valueOf(init));
+    if (json && json.length <= 300 && !json.includes('"<')) found.add(json);
+  });
+  return [...found];
+}
+
 /** Sort object keys recursively, so the JSON is stable across runs. */
 function sorted(value) {
   if (Array.isArray(value)) return value.map(sorted);
@@ -576,10 +603,20 @@ export async function snapshot(dir) {
   const messageClasses = new Map();
   const messageExports = new Map();
   // What each module's exports touch, and what the code holding a rule
-  // Neucord copies touches: the watched methods and stores, and the modules
-  // MANUAL.md names. Resolved across modules once every module is read.
+  // Neucord copies touches: the watched methods, stores, modules and
+  // functions, and the code around requests. Resolved across modules once
+  // every module is read.
   const exportsTouch = new Map();
   const copied = new Map();
+  // The function around each of the client's requests, and the functions
+  // watch.json's `functions` strings find, with the exports of other
+  // modules each reads: a value such as a limit often lives apart from
+  // the code using it.
+  const sites = new Map();
+  const found = new Map(Object.keys(WATCH.functions).map((name) => [name, new Set()]));
+  const defined = new Map(Object.keys(WATCH.definitions).map((name) => [name, new Set()]));
+  const pending = [];
+  const values = new Map();
   let modules = 0;
   let unparsed = 0;
   // What the client calls each Unicode emoji, hashed as Neucord's table is.
@@ -605,7 +642,7 @@ export async function snapshot(dir) {
       for (const [name, value] of bindings.exported) exports[name] = touches(value, bindings);
       exportsTouch.set(id, exports);
       // Keyed by the method's or store's name, which survive the module
-      // renumbering a build can bring; MANUAL.md's modules only have ids.
+      // renumbering a build can bring.
       const copy = (scope, key) => {
         const found = touches(scope, bindings);
         const all = copied.get(key) ?? { experiments: new Set(), reads: new Set() };
@@ -613,7 +650,16 @@ export async function snapshot(dir) {
         found.reads.forEach((r) => all.reads.add(r));
         copied.set(key, all);
       };
-      if (MANUAL.has(id)) copy(body, `module ${id}`);
+      // Exports that are plain values, by "module.name", for the code that reads them.
+      for (const [name, value] of bindings.exported) {
+        const init = value.type === "Identifier" ? bindings.locals.get(bindings.declared.get(value)) : value;
+        const json =
+          init && !isFunction(init) && init.type !== "FunctionDeclaration" ? JSON.stringify(valueOf(init)) : null;
+        if (json && json.length <= 300 && !json.includes('"<')) values.set(`${id}.${name}`, json);
+      }
+      const functionNodes = [];
+      const callNodes = [];
+      const requests = [];
       const text = source.slice(body.start, body.end);
       // Modules found by strings, for rules that sit in no named function.
       for (const [name, anchors] of Object.entries(WATCH.modules)) {
@@ -636,6 +682,8 @@ export async function snapshot(dir) {
       const aliased = [];
       const messages = [];
       walk(body, (node) => {
+        if (isFunction(node) || node.type === "FunctionDeclaration") functionNodes.push(node);
+        if (node.type === "CallExpression") callNodes.push(node);
         if (node.type === "VariableDeclarator" && node.id.type === "Identifier" && node.init) {
           declared.set(node.id.name, node.init);
         }
@@ -687,6 +735,7 @@ export async function snapshot(dir) {
               const key = `${method} ${endpoint}`;
               if (!calls.has(key)) calls.set(key, new Set());
               calls.get(key).add(JSON.stringify(sorted(call)));
+              requests.push([key, node]);
             }
           }
           // The gateway module registers handlers as f(["EVENT", ...], handler).
@@ -775,6 +824,35 @@ export async function snapshot(dir) {
           protos.get(name).push(found);
         }
       }
+      // The innermost function around a node, or the module's own.
+      const around = (node) =>
+        functionNodes
+          .filter((f) => f.start <= node.start && f.end >= node.end)
+          .reduce((a, b) => (b.end - b.start < a.end - a.start ? b : a), body);
+      const keep = (into, key, fn) => {
+        const text =
+          fn === body ? normalized(source, body, { module: true, build }) : normalized(source, fn, { require, build });
+        pending.push({ into, key, text, reads: touches(fn, bindings).reads, own: valuesRead(fn, bindings) });
+        copy(fn, into === sites ? `request ${key}` : key);
+      };
+      for (const [key, node] of requests) keep(sites, key, around(node));
+      // A gate: the smallest functions holding all of an entry's strings.
+      for (const [name, anchors] of Object.entries(WATCH.functions)) {
+        if (!anchors.every((anchor) => text.includes(anchor))) continue;
+        const holding = functionNodes.filter((f) => anchors.every((a) => holds(source.slice(f.start, f.end), a)));
+        for (const f of holding) {
+          if (!holding.some((g) => g !== f && g.start >= f.start && g.end <= f.end)) keep(found, name, f);
+        }
+      }
+      // A rule defined by a call outside any function of its own, such as a
+      // settings row: the smallest call holding all of an entry's strings.
+      for (const [name, anchors] of Object.entries(WATCH.definitions)) {
+        if (!anchors.every((anchor) => text.includes(anchor))) continue;
+        const holding = callNodes.filter((c) => anchors.every((a) => holds(source.slice(c.start, c.end), a)));
+        for (const c of holding) {
+          if (!holding.some((d) => d !== c && d.start >= c.start && d.end <= c.end)) keep(defined, name, c);
+        }
+      }
       for (const [name, id] of aliased) {
         const target = functions.get(bindings.declared.get(id));
         if (target) {
@@ -813,11 +891,19 @@ export async function snapshot(dir) {
     return [...touched.experiments, ...touched.reads.flatMap((r) => resolve(r, depth - 1, seen))];
   };
   // Code that reads none is kept too, so a report can tell code that starts
-  // reading one from code just added to watch.json or MANUAL.md.
+  // reading one from code just added to watch.json.
   const reached = {};
   for (const [key, { experiments: own, reads }] of copied) {
     const seen = new Set();
     reached[key] = [...new Set([...own, ...[...reads].flatMap((r) => resolve(r, 1, seen))])].sort();
+  }
+
+  // Each kept function with the values it reads from other modules, sorted,
+  // as the modules' ids change from build to build.
+  for (const { into, key, text, reads, own } of pending) {
+    const read = [...new Set([...own, ...reads.map((r) => values.get(r)).filter(Boolean)])].sort();
+    if (!into.has(key)) into.set(key, new Set());
+    into.get(key).add(read.length > 0 ? `${text} <reads ${read.join(" ")}>` : text);
   }
 
   // A message field's type by name, wherever the client defines it.
@@ -841,6 +927,9 @@ export async function snapshot(dir) {
     methods: Object.fromEntries([...methods].map(([k, v]) => [k, [...v].sort()])),
     stores: Object.fromEntries([...stores].map(([k, v]) => [k, [...v].sort()])),
     modules: Object.fromEntries([...anchored].map(([k, v]) => [k, [...v].sort()])),
+    functions: Object.fromEntries([...found].map(([k, v]) => [k, [...v].sort()])),
+    definitions: Object.fromEntries([...defined].map(([k, v]) => [k, [...v].sort()])),
+    sites: Object.fromEntries([...sites].map(([k, v]) => [k, [...v].sort()])),
     constants: Object.fromEntries([...constants].map(([k, v]) => [k, [...v].sort().map((s) => JSON.parse(s))])),
     protos: Object.fromEntries(
       [...protos].map(([k, v]) => [
