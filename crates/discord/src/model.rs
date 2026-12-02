@@ -2451,7 +2451,7 @@ mod tests {
         assert!(attachment(r#","flags":8"#).is_spoiler());
         assert!(!attachment("").is_spoiler());
         assert!(attachment(r#","flags":2"#).is_hidden());
-        assert!(!attachment(r#","flags":32"#).is_animated(), "the flag counts for WebP and AVIF only");
+        assert!(attachment(r#","flags":32"#).is_animated(), "the flag counts whatever the file");
     }
 
     #[test]
