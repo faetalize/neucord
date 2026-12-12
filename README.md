@@ -1,3 +1,5 @@
+Not maintained anymore until I observe how Discord Phoenix shapes up. Sorry!
+
 # Neucord
 
 Another GTK Discord client? Daring today, are we...?
