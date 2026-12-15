@@ -667,6 +667,17 @@ impl Gateway {
         }
     }
 
+    /// Search `guild`'s members whose names start with `query` (at most
+    /// `limit`), as a pill naming a user does (`queryGuildUsers` in 997625,
+    /// through [`crate::members::MemberSearch`]): op 8 with the query, which
+    /// Discord answers with [`Event::Members`]. Like the client, nothing is
+    /// sent before the session is established.
+    pub fn search_members(&self, guild: Snowflake, query: &str, limit: usize) {
+        if self.state.established.get() {
+            send_text(&self.conn, &request_text(8, &MemberSearchRequest::new(guild, query, limit)));
+        }
+    }
+
     /// Tell Discord what we show as, as the client does (`presenceUpdate`,
     /// 868): op 3, see [`crate::presence`]. Like the client, nothing is sent
     /// before the session is established.
@@ -710,6 +721,23 @@ struct MemberRequest<'a> {
 impl<'a> MemberRequest<'a> {
     fn new(guild: Snowflake, users: &'a [Snowflake]) -> Self {
         MemberRequest { guild_id: [guild], user_ids: users, presences: false }
+    }
+}
+
+/// Op 8's payload for a search, in the client's field order
+/// (`requestGuildMembers` in 868, from `GUILD_MEMBERS_REQUEST` in 225123,
+/// which asks for presences unless told not to).
+#[derive(serde::Serialize)]
+struct MemberSearchRequest<'a> {
+    guild_id: [Snowflake; 1],
+    query: &'a str,
+    limit: usize,
+    presences: bool,
+}
+
+impl<'a> MemberSearchRequest<'a> {
+    fn new(guild: Snowflake, query: &'a str, limit: usize) -> Self {
+        MemberSearchRequest { guild_id: [guild], query, limit, presences: true }
     }
 }
 
@@ -2066,6 +2094,12 @@ mod tests {
     fn member_request_as_the_client_sends_it() {
         let d = MemberRequest::new(Snowflake(1), &[Snowflake(6), Snowflake(7)]);
         assert_eq!(request_text(8, &d), r#"{"op":8,"d":{"guild_id":["1"],"user_ids":["6","7"],"presences":false}}"#);
+    }
+
+    #[test]
+    fn member_search_as_the_client_sends_it() {
+        let d = MemberSearchRequest::new(Snowflake(1), "al", crate::members::PILL_SEARCH_LIMIT);
+        assert_eq!(request_text(8, &d), r#"{"op":8,"d":{"guild_id":["1"],"query":"al","limit":10,"presences":true}}"#);
     }
 
     #[test]
