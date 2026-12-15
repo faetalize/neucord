@@ -5,6 +5,7 @@
 //! and when comes from the client's command code; see `discord::commands`.
 
 use std::cell::{Cell, RefCell};
+use std::collections::BTreeMap;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -16,9 +17,11 @@ use gtk::{gio, glib};
 
 use super::App;
 use super::chat::MessageTarget;
+use super::command_files::{FileBoxes, FileRun};
 use super::composer::Completion;
 use super::menus::{Entry, Item, Kind, Live};
 use super::profile::UserTarget;
+use super::uploads::Upload;
 
 /// How long typing in an option waits before asking its app for choices
 /// again (`debounce`, 500 ms leading and trailing, in 496533).
@@ -73,6 +76,8 @@ pub(super) struct Slash {
     pub(super) in_action: Cell<bool>,
     /// A change outside a user action waits for the line to be read again.
     pub(super) queued: Cell<bool>,
+    /// The command's file boxes, in the place of the message's files.
+    pub(super) file_boxes: FileBoxes,
 }
 
 /// The command in the box (`ApplicationCommandStore`, 861382).
@@ -96,6 +101,8 @@ pub(super) struct Active {
     pub(super) caret: usize,
     /// Which row of the popup is selected.
     pub(super) selection: Selection,
+    /// Each file option's file, by option name, pill or not.
+    pub(super) files: BTreeMap<String, Rc<Upload>>,
 }
 
 impl Slash {
@@ -116,6 +123,7 @@ impl Slash {
             syncing: Cell::default(),
             in_action: Cell::default(),
             queued: Cell::default(),
+            file_boxes: FileBoxes::new(),
         }
     }
 
@@ -453,6 +461,7 @@ impl App {
             }
         });
         area.append(&slash.bar);
+        self.build_command_files(area);
     }
 
     /// Show the suggestions for the command being typed after a `/` at the
@@ -709,6 +718,7 @@ impl App {
                 body: serde_json::Value,
                 nonce: Snowflake,
             },
+            Files(Box<Command>, Box<CommandApp>, FileRun),
         }
         let Some((line, _)) = self.read_line() else { return };
         let Some(values) = self.line_values() else { return };
@@ -736,6 +746,27 @@ impl App {
                     Ok(options) => {
                         let guild = state.find_channel(active.channel).and_then(|(guild, _)| guild.map(|g| g.id));
                         let nonce = Snowflake::now();
+                        // Taken from the command, so that ending it doesn't stop them.
+                        let files: Vec<Rc<Upload>> =
+                            commands::file_options(&options).iter().filter_map(|name| active.files.remove(*name)).collect();
+                        if !files.is_empty() {
+                            let run = FileRun {
+                                application: active.command.application,
+                                guild,
+                                channel: active.channel,
+                                data: active.command.data(options, None),
+                                nonce,
+                                from: active.from,
+                                files,
+                            };
+                            return self.run_with_files(
+                                Box::new(active.command.clone()),
+                                Box::new(active.app.clone()),
+                                run,
+                                slot,
+                                state,
+                            );
+                        }
                         let run = Run {
                             application: active.command.application,
                             guild,
