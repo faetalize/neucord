@@ -9,6 +9,7 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use adw::prelude::*;
+use discord::builtins::BuiltIn;
 use discord::command_line::OptionStates;
 use discord::commands::{self, App as CommandApp, Autocomplete, Command, Names, Run, RunFrom, Selection, command_type};
 use discord::{Snowflake, interaction::Failure};
@@ -513,7 +514,8 @@ impl App {
         }
         let suggestions: Vec<Suggestion> = {
             let state = self.account.state.borrow();
-            commands::suggestions(&state.commands, &place, typed, offer, &[], &used)
+            let builtins = state.built_ins(channel, offer.builtins);
+            commands::suggestions(&state.commands, &place, typed, offer, &builtins, &used)
                 .into_iter()
                 .map(|f| Suggestion {
                     id: f.command.id.clone(),
@@ -543,7 +545,9 @@ impl App {
         let place = state.command_place(channel)?;
         let (query, terminated) = commands::query_of(typed);
         let offer = commands::offer(replying);
-        let asked = commands::Query { kind: command_type::CHAT, text: &query, offer, builtins: &[], used: Some(&used) };
+        let builtins = state.built_ins(channel, offer.builtins);
+        let asked =
+            commands::Query { kind: command_type::CHAT, text: &query, offer, builtins: &builtins, used: Some(&used) };
         let found = state.commands.query(&place, asked);
         commands::typed_command(found, &query, terminated).map(|c| c.id.clone())
     }
@@ -783,11 +787,21 @@ impl App {
 
     /// Run a built-in: never an interaction, each its own way (#292's
     /// built-ins and `/gif`, `/sticker` branch off here, recording their
-    /// use through `command_used` first). Until they are offered none can
-    /// be active; one that can't run shakes the box, as `SHAKE_APP` does.
-    fn run_built_in(self: &Rc<Self>, _channel: Snowflake, _command: &Command, _values: &commands::Values) -> bool {
-        self.composer.error_bell();
-        false
+    /// use through `command_used` first). One that can't run shakes the
+    /// box, as `SHAKE_APP` does.
+    fn run_built_in(self: &Rc<Self>, _channel: Snowflake, command: &Command, _values: &commands::Values) -> bool {
+        match command.builtin {
+            // Only a result picked from their list is sent (`integrations`):
+            // Enter with none selected shakes (`handleSendMessage`, 699344).
+            Some(BuiltIn::Gif | BuiltIn::Sticker) => {
+                self.composer.error_bell();
+                false
+            }
+            _ => {
+                self.composer.error_bell();
+                false
+            }
+        }
     }
 
     /// Run a user or message command from the Apps menu of `subject`'s menu

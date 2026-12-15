@@ -266,6 +266,10 @@ pub(super) struct State {
     pub(super) members: Members,
     /// The pills' searches of servers' members by name.
     pub(super) member_search: MemberSearch,
+    /// `/gif`'s searches, kept for the session (`IntegrationQueryStore`).
+    pub(super) gif_commands: discord::gifs::CommandSearches,
+    /// `/gif`'s one debounce (`eb`), which nothing cancels.
+    pub(super) gif_command_wait: Option<glib::SourceId>,
     /// What the gateway is subscribed to for each server.
     pub(super) subscriptions: Subscriptions,
     /// The rows of the member lists we asked for.
@@ -365,6 +369,20 @@ impl State {
         let (guild, channel) = self.find_channel(channel)?;
         let nsfw = discord::commands::NsfwRules::new(&self.settings, &self.gates, &self.limits());
         Some(discord::commands::Place::of(guild, channel, self.account.as_ref()?, nsfw, now_unix()))
+    }
+
+    /// The built-ins the box in `channel` offers, as `offer` lists them
+    /// (`F` in 12115, then each predicate).
+    pub(super) fn built_ins(
+        &self,
+        channel: Snowflake,
+        offer: discord::commands::BuiltIns,
+    ) -> Vec<discord::commands::Command> {
+        let (Some((guild, channel)), Some(me)) = (self.find_channel(channel), self.account.as_ref()) else {
+            return Vec::new();
+        };
+        let facts = discord::builtins::Facts::of(guild, channel, me, self.settings.tts_command(), now_unix());
+        discord::builtins::commands(&facts, offer, self.limits().max_message_length() as u64)
     }
 
     /// A press of ours is over, answered or refused by the request itself
